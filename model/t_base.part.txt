@@ -1,0 +1,61 @@
+partdown 3
+part "Shoulder, first joint, slim" {
+  material "6061-T6"
+  color "#9a9fa4"
+  // The planned weight with motors and brake inside, not the weight of this solid
+  mass 2050 g
+  made by machine
+  or made by cast
+  // why: the shoulder sits high so the arm can dip below level and reach the floor
+  param shoulder_h = 140 mm in 100..180 mm "Shoulder height above the lift"
+  // Round turntable that swings the arm
+  sketch disc_half on xz { half = polygon([[0, 0], [62 mm, 0], [62 mm, 18 mm], [56 mm, 32 mm], [0, 32 mm]]) }
+  disc = revolve(disc_half, axis: y)
+  // Two cheeks hold the shoulder from both sides
+  sketch cheek_plan on yz(46 mm) { cheek = slot(from: [0, 25 mm], to: [0, shoulder_h], width: 118 mm) & rect(200 mm, 250 mm, center: [0, 145 mm]) }
+  cheek = extrude(cheek_plan, 16 mm)
+  other_cheek = mirror(cheek, across: yz)
+  // Room inside the turntable for the swing coil (see the shoulder beam)
+  sketch swing_room_plan on xy(29 mm) { swing_room = circle(d: 96 mm) - circle(d: 44 mm) }
+  swing_room = cut(swing_room_plan, depth: 30 mm)
+  // Way out of the coil, then a covered channel sunk in the outer face of this cheek. A clamp sits in its lower end
+  sketch exit_plan on xy(29 mm) { exit = rect(16.5 mm, 20 mm, center: [-52.25 mm, 0]) }
+  exit = cut(exit_plan, depth: 9 mm)
+  sketch turn_up_plan on yz(-48 mm) { turn_up = rect(22 mm, 14 mm, center: [0, 27 mm]) }
+  turn_up = cut(turn_up_plan, depth: 12.5 mm)
+  sketch rise_plan on yz(-54 mm) { rise = rect(22 mm, 72 mm, center: [0, 60 mm]) }
+  rise = cut(rise_plan, depth: 6.5 mm)
+  // Can for the shoulder coil: 10 leads in 2 layers, about 1.5 turns, between this wall and the hollow drum on the next part
+  // why: the old cap was 64 across and could not hold it at a safe bend
+  sketch can_plan on yz(-80.5 mm) { can = circle(d: 112 mm, center: [0, shoulder_h]) }
+  can = extrude(can_plan, 18.5 mm)
+  color can "#3a3f44"
+  sketch can_room_plan on yz(-62 mm) { can_room = circle(d: 108 mm, center: [0, shoulder_h]) }
+  can_room = cut(can_room_plan, depth: 17 mm)
+  sketch can_in_plan on yz(-54 mm) { can_in = rect(22 mm, 10 mm, center: [0, 91.5 mm]) }
+  can_in = cut(can_in_plan, depth: 9 mm)
+  sketch bore_plan on yz(-45 mm) { bore = circle(d: 59 mm, center: [0, shoulder_h]) }
+  bore = cut(bore_plan, depth: 18 mm)
+  // Lid of the channel, two screws
+  sketch rise_lid_plan on yz(-63 mm) { rise_lid = rect(28 mm, 60 mm, center: [0, 53 mm], corner: 3 mm) }
+  rise_lid = extrude(rise_lid_plan, 1.2 mm)
+  color rise_lid "#3a3f44"
+  sketch far_plan on yz(62 mm) { far = circle(d: 64 mm, center: [0, shoulder_h]) }
+  far = extrude(far_plan, 4 mm)
+  color far "#c3c8cc"
+  // Power-off lock, drawn open. Near-square teeth (5 degree flanks) hold themselves shut under load; ordinary gear teeth would push the pawl out
+  // Each pawl has its own 6 N spring, pull coil and "shut" switch, and any one of them holds the arm
+  // Two pawls half a tooth apart on the hub (108 teeth). The edge of the disc below carries 86 teeth for the swing lock, not drawn
+  sketch side_box_plan on yz(-11 mm) { side_box = polygon([[-22.60 mm, 88.77 mm], [-32.95 mm, 43.95 mm], [-12.49 mm, 39.23 mm], [-2.14 mm, 84.05 mm]]) + polygon([[2.14 mm, 84.05 mm], [12.49 mm, 39.23 mm], [32.95 mm, 43.95 mm], [22.60 mm, 88.77 mm]]) }
+  side_box = extrude(side_box_plan, 22 mm)
+  color side_box "#e08a1e"
+  sketch side_pawl_plan on yz(-6 mm) { side_pawl = polygon([[-18.79 mm, 89.74 mm], [-19.87 mm, 85.06 mm], [-6.23 mm, 81.91 mm], [-5.15 mm, 86.59 mm]]) + polygon([[5.15 mm, 86.59 mm], [6.23 mm, 81.91 mm], [19.87 mm, 85.06 mm], [18.79 mm, 89.74 mm]]) }
+  side_pawl = extrude(side_pawl_plan, 12 mm)
+  color side_pawl "#c3c8cc"
+  // Red hand lever: a cam lifts one pawl at a time and lets it drop before the next, so the joint can only creep
+  sketch side_lever_plan on yz(13 mm) { side_lever = polygon([[-22.00 mm, 61.50 mm], [-22.00 mm, 54.50 mm], [22.00 mm, 54.50 mm], [22.00 mm, 61.50 mm]]) }
+  side_lever = extrude(side_lever_plan, 10 mm)
+  color side_lever "#c8201e"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder = place(origin: [0, 0, shoulder_h], z: [1, 0, 0], x: [0, 0, 1])
+}

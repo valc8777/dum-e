@@ -1,0 +1,24 @@
+partdown 3
+part "Electronics boxes" {
+  material "PETG"
+  color "#4f7a5a"
+  mass 3050 g
+  // rough: outlines only. Middle box, two decks: Raspberry Pi 5 with its AI card, controller board, converters, USB hub. Side box: fuses, drive and lift boards, and two stop contactors in series with feedback contacts, so one that welds shut is noticed and the robot will not start (230 g, guess)
+  made by print
+  sketch mid on xy(62 mm) { box = rect(100 mm, 235 mm, center: [0, 27.5 mm], corner: 6 mm) }
+  mid_box = extrude(mid, 100 mm)
+  sketch side on xy(82 mm) { box = rect(86 mm, 150 mm, center: [-180 mm, -35 mm], corner: 6 mm) }
+  side_box = extrude(side, 78 mm)
+  // One 36 to 24 V converter each side behind the wheel motors (Mean Well DDR-240C-24, 40 x 113.5 x 125 mm)
+  sketch conv on xy(84 mm) { c = repeat(rect(113.5 mm, 40 mm), at: [[139 mm, 256 mm], [-139 mm, 256 mm]]) }
+  converters = extrude(conv, 125.2 mm)
+  // Tilt sensor, flat on the electronics floor on the centerline
+  sketch imu_plan on xy(60 mm) { imu = rect(26 mm, 23 mm, center: [0, -104 mm]) }
+  imu = extrude(imu_plan, 5 mm)
+  color imu "#3a3f44"
+  // Two sensors that look down through the slide-out pan for a drop behind the robot
+  sketch drop_plan on xy(54 mm) { eyes = repeat(circle(d: 16 mm), at: [[-150 mm, 305 mm], [150 mm, 305 mm]]) }
+  drop_eyes = extrude(drop_plan, 6 mm)
+  color drop_eyes "#22262a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

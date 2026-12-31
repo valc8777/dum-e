@@ -1,0 +1,14 @@
+partdown 3
+part "Tray rail, one side" {
+  material "6061-T6"
+  color "#b9bdc1"
+  mass 220 g
+  made by bend then weld
+  or made by print, material "PETG"
+  param rail_h = 47 mm in 30..90 mm "Rail height above the lip"
+  let line = formula(h, is: [[266 mm, 30 mm, h], [266 mm, -100 mm, h], [264 mm, -245 mm, h], [225 mm, -317 mm, h], [150 mm, -351 mm, h], [84 mm, -351 mm, h]])
+  sketch post_plan on xy { posts = repeat(circle(d: 12 mm), at: [[266 mm, 30 mm], [266 mm, -100 mm], [225 mm, -317 mm], [84 mm, -351 mm]]) }
+  posts = extrude(post_plan, rail_h)
+  top_rail = tube(along: spline(line(rail_h)), d: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

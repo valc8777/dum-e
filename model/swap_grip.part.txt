@@ -1,0 +1,118 @@
+partdown 3
+part "Clamping hand, swappable" {
+  material "6061-T6"
+  color "#9a9fa4"
+  // Planned weight with motor, rails, screw, cover and pads
+  mass 800 g
+  made by machine
+  // One screw with a right-hand and a left-hand half pulls two jaws together. Its slope is too shallow for the jaws to
+  // push it back, so the grip is meant to stay when the motor is off. Each jaw rides its own steel rail
+  // rough: threads, nuts, balls, screws, seals and wiring are not drawn; bought parts are plain outlines
+  param gap = 90 mm in 0..127 mm "Space between the pads"
+  let face = gap / 2
+  let inner = face + 7 mm
+  // Funnel for the wrist's cone, and a neck that a storage cradle holds
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [19.5 mm, 91 mm], [30 mm, 92 mm], [30 mm, 94 mm], [24 mm, 95 mm], [24 mm, 104 mm], [20.5 mm, 104 mm], [20.5 mm, 95 mm], [0, 95 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  // Scallops in both rims, to save weight
+  sketch scallop_plan on xy(96 mm) { scallops = repeat(circle(d: 16 mm), at: [[25 mm, 25 mm], [-25 mm, 25 mm], [25 mm, -25 mm], [-25 mm, -25 mm]]) + repeat(circle(d: 14 mm), at: [[0, 33 mm], [0, -33 mm]]) }
+  scallops = cut(scallop_plan, depth: 28 mm)
+  color collar "#e08a1e"
+  // Two lock pins from the wrist slide into these, one from each side
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  // Back plate, thinned from behind but not cut through, so the box behind the jaws stays closed
+  sketch back_plan on xy(103 mm) { back = rect(174 mm, 65.5 mm, center: [0, -8.25 mm], corner: 1.5 mm) + rect(64.2 mm, 20 mm, center: [25.9 mm, -43.4 mm], corner: 1.5 mm) }
+  back = extrude(back_plan, 4 mm)
+  sketch pocket_plan on xy(105.6 mm) { pockets = repeat(rect(46 mm, 54 mm, corner: 5 mm), at: [[-57 mm, -8.25 mm], [57 mm, -8.25 mm]]) }
+  pockets = cut(pocket_plan, depth: 6 mm)
+  // Closed cover over the screw, gears, motor and rails: keeps out water, lint and fingers
+  let wall = formula(t, is: offset(polygon([[-41 mm, 105 mm], [-41 mm, 152.2 mm], [14.2 mm, 152.2 mm], [14.2 mm, 122.4 mm], [24.5 mm, 122.4 mm], [24.5 mm, 105 mm]], corner: 1.5 mm), -t))
+  sketch cover_plan on yz { cover = wall(0 mm) - wall(1 mm) }
+  cover = extrude(cover_plan, 171 mm, both: true)
+  // Bulge for the motor and its gear
+  sketch bulge_plan on xy(152.2 mm) { bulge = rect(64.2 mm, 13.4 mm, center: [25.9 mm, -46.7 mm], corner: 1 mm) }
+  bulge = extrude(bulge_plan, 47.2 mm, down: true)
+  sketch room_plan on xy(151.2 mm) { room = rect(62.2 mm, 15.4 mm, center: [25.9 mm, -44.7 mm]) }
+  room = cut(room_plan, depth: 44.2 mm)
+  color cover "#d9d6cc"
+  color bulge "#d9d6cc"
+  // Plugged hole at each end of the screw: a hex key there opens the hand with the power off
+  // why: no thumb wheel, because the screw now spins fast and nothing that turns may stick out
+  sketch end_plan on yz(84.5 mm) { end = wall(0 mm) - circle(d: 9 mm, center: [0, 134 mm]) }
+  end_r = extrude(end_plan, 2.5 mm)
+  end_l = mirror(end_r, across: yz)
+  // Slots that the fingers slide in. Soft lips close them
+  sketch slot_plan on xy(154 mm) { slots = rect(78 mm, 14 mm, center: [44.4 mm, 0], corner: 3 mm) + rect(78 mm, 14 mm, center: [-44.4 mm, 0], corner: 3 mm) }
+  slots = cut(slot_plan, depth: 4 mm)
+  // Two silicone lips meet along each slot; a jaw's narrow stem parts them as it slides
+  sketch lip_plan on xy(150.6 mm) { lips = repeat(rect(80 mm, 8.8 mm), at: [[44.4 mm, 4.7 mm], [44.4 mm, -4.7 mm], [-44.4 mm, 4.7 mm], [-44.4 mm, -4.7 mm]]) }
+  lips = extrude(lip_plan, 1 mm)
+  color lips "#3a3f44"
+  // why: two rails side by side, so each jaw gets a 40 mm long block (MGN9H) that can pass the middle. Short sliding bushes would jam
+  sketch rail_plan on xy(106.5 mm) { rails = rect(106 mm, 9 mm, center: [31 mm, 11 mm]) + rect(106 mm, 9 mm, center: [-31 mm, -11 mm]) }
+  rails = extrude(rail_plan, 7 mm)
+  color rails "#c3c8cc"
+  sketch block_plan on xy(109.5 mm) { block = rect(39.9 mm, 20 mm, center: [inner - 8 mm, 11 mm], corner: 1 mm) }
+  block = extrude(block_plan, 8 mm)
+  color block "#6f757a"
+  other_block = spin(block, count: 2, about: z)
+  color other_block "#6f757a"
+  // Split screw, 8 mm with 1.5 mm pitch and drilled hollow: right-hand thread on one half, left-hand on the other
+  sketch screw_plan on yz { screw = circle(d: 8 mm, center: [0, 134 mm]) }
+  screw = extrude(screw_plan, 172 mm, both: true)
+  color screw "#c3c8cc"
+  // Toothed belt, 3 mm pitch and 6 wide: 22 teeth on the motor, 16 on the screw, so the screw turns 1.375 times as fast
+  // rough: teeth not drawn. why: gears big enough to span the gap would hit the jaws' rail blocks
+  sketch pulley_plan on yz(-4.2 mm) { pulleys = circle(d: 18 mm, center: [0, 134 mm]) + circle(d: 23.5 mm, center: [-30.8 mm, 130.4 mm]) }
+  pulleys = extrude(pulley_plan, 0.8 mm)
+  far_pulleys = repeat(pulleys, count: 2, by: [7.4 mm, 0, 0])
+  color pulleys "#c3c8cc"
+  sketch belt_plan on yz(-3.2 mm) { belt = slot(from: [0, 134 mm], to: [-30.8 mm, 130.4 mm], width: 17.3 mm, end_width: 23 mm) }
+  belt = extrude(belt_plan, 6 mm)
+  color belt "#1d1f22"
+  sketch shaft_plan on yz(-4 mm) { shaft = circle(d: 6 mm, center: [-30.8 mm, 130.4 mm]) }
+  shaft = extrude(shaft_plan, 27 mm)
+  color shaft "#c3c8cc"
+  // Motor beside the screw: Damiao DM-H3510, 24 V, 42 across and 31.5 long, driver and encoder inside
+  // why: its whole front half spins, so it is held by its back only, with 0.6 mm of air to the cover
+  sketch motor_plan on yz(22.5 mm) { motor = circle(d: 42 mm, center: [-30.8 mm, 130.4 mm]) }
+  motor = extrude(motor_plan, 31.5 mm)
+  color motor "#3a3f44"
+  sketch mount_plan on yz(54 mm) { mount = rect(40 mm, 42 mm, center: [-31 mm, 127 mm], corner: 3 mm) }
+  mount = extrude(mount_plan, 2 mm)
+  // Jaw: foot on its rail block, a finger that thins toward the tip, and a cup that holds the nut and its spring
+  sketch foot_plan on xy(117.5 mm) { foot = rect(39.9 mm, 20 mm, center: [inner - 8 mm, 11 mm], corner: 1 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  // why: the finger starts just above the other jaw's foot, which slides under it as the hand shuts
+  sketch riser_plan on xy(120 mm) { riser = rect(12 mm, 11 mm, center: [inner + 6 mm, 6.7 mm]) }
+  riser = extrude(riser_plan, 7 mm)
+  sketch stem_plan on xz { stem = polygon([[inner, 121.3 mm], [inner + 12 mm, 121.3 mm], [inner + 12 mm, 156 mm], [inner + 9 mm, 164 mm], [inner, 164 mm]]) }
+  stem = extrude(stem_plan, 12 mm, both: true)
+  sketch finger_plan on xz { finger = polygon([[inner, 156 mm], [inner + 12 mm, 156 mm], [inner + 9 mm, 164 mm], [inner + 6.5 mm, 199 mm], [inner, 199 mm]]) }
+  finger = extrude(finger_plan, 22 mm, both: true)
+  // Slimmer for the last 2 inches, to reach between things and under cloth
+  sketch slim_plan on xz { slim = polygon([[inner, 192 mm], [inner + 7 mm, 192 mm], [inner + 4 mm, 242 mm], [inner, 242 mm]]) }
+  slim = extrude(slim_plan, 16 mm, both: true)
+  // Shallow groove down the finger's back, to save weight
+  sketch groove_plan on xz { groove = polygon([[inner + 6 mm, 167 mm], [inner + 20 mm, 167 mm], [inner + 20 mm, 238 mm], [inner + 2.6 mm, 238 mm]]) }
+  groove = cut(groove_plan, depth: 10 mm, both: true)
+  // why: the spring sits between the nut and the finger, in line with the screw, so the grip stays tight as things settle
+  sketch cup_plan on yz(inner - 1 mm) { cup = (circle(d: 22 mm, center: [0, 134 mm]) & rect(17 mm, 30 mm, center: [0, 134 mm])) - rect(14 mm, 10 mm, center: [0, 144 mm]) }
+  cup = extrude(cup_plan, 14 mm)
+  color cup "#e08a1e"
+  // Rubber palm pad with a V across it for bottle necks and rails and a V along it for tool handles
+  sketch pad_plan on yz(face) { pad = rect(26 mm, 33 mm, center: [0, 180.5 mm], corner: 2 mm) }
+  pad = extrude(pad_plan, 7.5 mm)
+  sketch v_across_plan on xz { v = polygon([[face - 1 mm, 170 mm], [face + 5 mm, 181 mm], [face - 1 mm, 192 mm]]) }
+  v_across = cut(v_across_plan, depth: 40 mm, both: true)
+  sketch v_along_plan on xy(163 mm) { v = polygon([[face - 1 mm, -7 mm], [face + 4 mm, 0], [face - 1 mm, 7 mm]]) }
+  v_along = cut(v_along_plan, depth: 33.5 mm, from: -33.5 mm)
+  color pad "#3a3f44"
+  // Soft sticky silicone tip, slides off for washing. Its nose is thin, to get under an edge of cloth
+  sketch tip_plan on xz { tip = polygon([[face, 197 mm], [face + 7.5 mm, 197 mm], [face + 7.5 mm, 238 mm], [face + 3 mm, 246 mm], [face, 246 mm]]) }
+  tip = extrude(tip_plan, 20 mm, both: true)
+  color tip "#e6c9a8"
+  left_jaw = spin(foot + riser + stem + finger + slim + groove + cup + pad + v_across + v_along + tip, count: 2, about: z)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

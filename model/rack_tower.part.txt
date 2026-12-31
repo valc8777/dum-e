@@ -1,0 +1,12 @@
+partdown 3
+part "End tower, one of a matching pair" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 5 kg
+  made by print
+  or made by laser, material "PVC foam", sheet 6 mm
+  // Open at the front and top. One hides the vacuum's own station, the other the mop, its pads and the used-pad bin
+  sketch wall_plan on xy { walls = rect(320 mm, 320 mm, center: [600.0 mm, 650.0 mm]) - rect(308 mm, 324 mm, center: [600.0 mm, 642.0 mm]) }
+  walls = extrude(wall_plan, 1175 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

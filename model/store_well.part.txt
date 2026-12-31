@@ -1,0 +1,19 @@
+partdown 3
+part "Deck pocket" {
+  material "PETG"
+  color "#cfc8ba"
+  mass 180 g
+  made by print
+  or made by thermoform, material "ABS"
+  // rough: a lined pocket under the rear deck for one tool or one spare hand; the lid shuts flush with the deck
+  sketch outer_plan on xy(81 mm) { outer = rect(121.0 mm, 81 mm, center: [199.0 mm, 86.5 mm], corner: 6 mm) }
+  outer = extrude(outer_plan, 144 mm)
+  sketch inner_plan on xy(225 mm) { inner = rect(118.6 mm, 78 mm, center: [199.0 mm, 86.5 mm], corner: 5 mm) }
+  inner = cut(inner_plan, depth: 142.5 mm)
+  sketch dip_plan on xy(226 mm) { dip = rect(86 mm, 8 mm, center: [199 mm, 44 mm]) }
+  dip_cut = cut(dip_plan, depth: 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_hinge = place(origin: [199.0 mm, 127 mm, 228 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame tool_spot = place(origin: [199 mm, 89.5 mm, 292.5 mm], z: [0.99705, -0.07672, 0], x: [0, 0, -1])
+  frame hand_spot = place(origin: [193 mm, 89.5 mm, 292.5 mm], z: [0.99377, -0.11147, 0], x: [0, 0, -1])
+}

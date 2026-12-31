@@ -1,0 +1,17 @@
+partdown 3
+part "Lean guard rail" {
+  material "1018 steel"
+  color "#c3c8cc"
+  mass 230 g
+  made by cut then weld
+  // Hangs from the waist beside the lift post. The bar's head is trapped in a track whose lower end slants outward, so the lift itself pushes the bar out as it rises
+  // and pulls it back as it comes down. No spring and no motor
+  sketch strip_plan on xz(-40.2 mm) { strip = rect(2.5 mm, 520 mm, center: [59.25 mm, -260 mm]) + rect(8 mm, 14 mm, center: [56.5 mm, -513 mm]) }
+  strip = extrude(strip_plan, 16 mm)
+  sketch back_plan on xz(-40.2 mm) { back = polygon([[52.5 mm, -519 mm], [54 mm, -519 mm], [54 mm, -597 mm], [59 mm, -612 mm], [57.5 mm, -612 mm], [52.5 mm, -597 mm]]) }
+  back = extrude(back_plan, 16 mm)
+  sketch tine_plan on xz(-40.2 mm) { tine = polygon([[58 mm, -519 mm], [60.5 mm, -519 mm], [60.5 mm, -597 mm], [65.5 mm, -612 mm], [63 mm, -612 mm], [58 mm, -597 mm]]) }
+  tine = extrude(tine_plan, 2.6 mm)
+  other_tine = repeat(tine, count: 2, by: [0, -13.4 mm, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

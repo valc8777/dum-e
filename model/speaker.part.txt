@@ -1,0 +1,11 @@
+partdown 3
+part "Speaker" {
+  material "ABS"
+  color "#3a3f44"
+  mass 60 g
+  bought
+  // Size from the seller's page: Seeed enclosed speaker, 4 ohm 5 W, 50 x 45 x 22 mm; hangs under the rear deck
+  sketch box_plan on xy(203 mm) { box = rect(50 mm, 45 mm, center: [-205 mm, 112 mm], corner: 4 mm) }
+  box = extrude(box_plan, 22 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

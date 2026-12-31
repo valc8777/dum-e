@@ -1,0 +1,17 @@
+partdown 3
+part "Fold motor" {
+  material "6061-T6"
+  color "#6f757a"
+  mass 620 g
+  bought
+  // One each side. DM-J4340P: 375 g, 9 Nm steady, 27 Nm peak, 24 V. It can be pushed backward, and its current shows how hard it pushes
+  // why: with the springs carrying the weight, this only steers the lift. A slip clutch at 14 Nm in its hub is the hard limit whatever the computer does
+  // rough: outline at a guessed length, clutch inside it
+  sketch motor_plan on yz(88 mm) { motor = circle(d: 57 mm, center: [225 mm, 239.5 mm]) }
+  motor = extrude(motor_plan, 46 mm)
+  // Seat on the frame's rear cross rail
+  sketch seat_plan on yz(92 mm) { seat = rect(16 mm, 24 mm, center: [215 mm, 202 mm]) }
+  seat = extrude(seat_plan, 38 mm)
+  color seat "#6f8fa8"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

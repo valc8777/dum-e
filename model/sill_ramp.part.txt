@@ -1,0 +1,11 @@
+partdown 3
+part "Door sill ramp, one side" {
+  material "rubber"
+  color "#3a3f44"
+  mass 4.63 kg
+  bought
+  // Harmar 1 in rubber threshold ramp: 10.4 in long, 39 in wide overall, 36 usable, 10.2 lb. Stays by the door
+  sketch side_plan on yz(-495 mm) { side = polygon([[0, 0], [264 mm, 0], [264 mm, 25.4 mm], [0, 3 mm]]) }
+  side = extrude(side_plan, 990 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Second front brackets" {
+  material "6061-T6"
+  color "#c3c8cc"
+  mass 300 g
+  made by cast
+  // A second bracket at each joint of the front half, where a bump at a threshold loads the corners. Simple blocks; each stands for one bought corner bracket
+  sketch p0 on xy(152 mm) { r = repeat(rect(18 mm, 18 mm), at: [[65 mm, -111 mm], [-65 mm, -111 mm]]) }
+  b0 = extrude(p0, 18 mm)
+  sketch p1 on xy(152 mm) { r = repeat(rect(18 mm, 18 mm), at: [[65 mm, -149 mm], [-65 mm, -149 mm]]) }
+  b1 = extrude(p1, 18 mm)
+  sketch p2 on xy(80 mm) { r = repeat(rect(18 mm, 18 mm), at: [[65 mm, -111 mm], [-65 mm, -111 mm]]) }
+  b2 = extrude(p2, 18 mm)
+  sketch p3 on xy(152 mm) { r = repeat(rect(18 mm, 18 mm), at: [[271 mm, -111 mm], [-271 mm, -111 mm]]) }
+  b3 = extrude(p3, 18 mm)
+  sketch p4 on xy(152 mm) { r = repeat(rect(18 mm, 18 mm), at: [[271 mm, -149 mm], [-271 mm, -149 mm]]) }
+  b4 = extrude(p4, 18 mm)
+  sketch p5 on xy(171 mm) { r = repeat(rect(18 mm, 18 mm), at: [[84 mm, -281 mm], [-84 mm, -281 mm]]) }
+  b5 = extrude(p5, 18 mm)
+  sketch p6 on xy(171 mm) { r = repeat(rect(18 mm, 18 mm), at: [[89 mm, -181 mm], [-89 mm, -181 mm]]) }
+  b6 = extrude(p6, 18 mm)
+  sketch p7 on xy(171 mm) { r = repeat(rect(18 mm, 18 mm), at: [[84 mm, -219 mm], [-84 mm, -219 mm]]) }
+  b7 = extrude(p7, 18 mm)
+  sketch p8 on xy(171 mm) { r = repeat(rect(18 mm, 18 mm), at: [[248.5 mm, -181 mm], [-248.5 mm, -181 mm]]) }
+  b8 = extrude(p8, 18 mm)
+  sketch p9 on xy(171 mm) { r = repeat(rect(18 mm, 18 mm), at: [[252 mm, -219 mm], [-252 mm, -219 mm]]) }
+  b9 = extrude(p9, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

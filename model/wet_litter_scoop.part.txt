@@ -1,0 +1,28 @@
+partdown 3
+part "Litter scoop" {
+  material "PETG"
+  color "#d9d6cc"
+  mass 450 g
+  made by print
+  // Slotted scoop with rounded corners. Clean litter falls through, clumps stay. Pet jobs only
+  // rough: size and place only; weight is a guess
+  // Funnel for the wrist's cone, the neck a rack fork holds, and the two lock-pin holes: same as the clamp hand
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [21 mm, 92 mm], [30 mm, 92 mm], [30 mm, 95 mm], [25 mm, 95 mm], [25 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  sketch stem_plan on xy(103 mm) { stem = circle(d: 18 mm) }
+  stem = extrude(stem_plan, 234 mm)
+  // Splash disc, cut away on the camera's side so the wrist camera still sees the working end
+  sketch disc_plan on xy(116 mm) { disc = circle(d: 127 mm) - rect(140 mm, 60 mm, center: [0, 54 mm]) }
+  disc = extrude(disc_plan, 3 mm)
+  color disc "#bcd3dc"
+  sketch pan_plan on xy(331 mm) { pan = rect(48 mm, 127 mm, corner: 10 mm) }
+  pan = extrude(pan_plan, 124 mm)
+  sketch inside_plan on xy(455 mm) { inside = rect(48 mm, 119 mm, center: [6 mm, 0], corner: 8 mm) }
+  inside = cut(inside_plan, depth: 118 mm)
+  sketch slot_plan on yz(-30 mm) { slots = repeat(slot(from: [0, 355 mm], to: [0, 433 mm], width: 9 mm), at: [[-45 mm, 0], [-30 mm, 0], [-15 mm, 0], [0, 0], [15 mm, 0], [30 mm, 0], [45 mm, 0]]) }
+  slots = cut(slot_plan, depth: 14 mm, both: true)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

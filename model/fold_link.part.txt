@@ -1,0 +1,10 @@
+partdown 3
+part "Fold motor link" {
+  material "4140 steel"
+  color "#c3c8cc"
+  mass 35 g
+  made by cut
+  sketch bar_plan on yz(84.3 mm) { bar = slot(from: [0, 0], to: [-20 mm, -75.5 mm], width: 14 mm) - repeat(circle(d: 6.4 mm), at: [[0, 0], [-20 mm, -75.5 mm]]) }
+  bar = extrude(bar_plan, 2.7 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

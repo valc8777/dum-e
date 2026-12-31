@@ -1,0 +1,33 @@
+partdown 3
+part "Dock base cabinet" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 7 kg
+  made by print
+  or made by laser, material "PVC foam", sheet 6 mm
+  // Low cabinet: charger and contacts in the sealed middle, two lift-out drip trays on top. Screwed to the wall so it cannot tip or slide
+  // Origin sits where the robot's origin is when it is parked
+  // rough: outline only; wiring, relay, fans and drawers are not drawn
+  sketch box_plan on xy { box = rect(880 mm, 320 mm, center: [0.0 mm, 650.0 mm]) }
+  box = extrude(box_plan, 205 mm)
+  // Tapered nose that finds the 4 in slot between the two rear boxes. It carries no power. 1 in to spare each side at its widest
+  sketch nose_plan on xy(104 mm) { nose = polygon([[-25 mm, 494 mm], [-25 mm, 444 mm], [-8 mm, 382 mm], [8 mm, 382 mm], [25 mm, 444 mm], [25 mm, 494 mm]], corner: [0 mm, 10 mm, 7 mm, 7 mm, 10 mm, 0 mm]) }
+  nose = extrude(nose_plan, 28 mm)
+  color nose "#3a3f44"
+  // Two sprung contacts, 14 in apart: one for each rear box. why: they can never touch the wrong pad
+  sketch contact_plan on xz(-455 mm) { contacts = repeat(rect(16 mm, 20 mm, corner: 4 mm), at: [[-177.25 mm, 170 mm], [177.25 mm, 170 mm]]) }
+  contacts = extrude(contact_plan, 36 mm, down: true)
+  color contacts "#c08a4a"
+  // Printed marker straight behind the robot's rear camera
+  sketch card_plan on xz(-490 mm) { card = rect(76 mm, 66 mm, center: [0 mm, 167 mm]) }
+  card = extrude(card_plan, 1.5 mm)
+  color card "#ffffff"
+  sketch mark_plan on xz(-488.5 mm) { mark = rect(62 mm, 62 mm, center: [0 mm, 167 mm]) - repeat(rect(11 mm, 11 mm), at: [[-17 mm, 184 mm], [6 mm, 184 mm], [-6 mm, 161 mm], [17 mm, 161 mm], [-17 mm, 150 mm]]) }
+  mark = extrude(mark_plan, 0.6 mm)
+  color mark "#1a1a1a"
+  // Status light, one each side
+  sketch lamp_plan on xz(-490 mm) { lamp = repeat(slot(from: [0, 0], to: [40 mm, 0], width: 7 mm), at: [[260 mm, 180 mm], [-300 mm, 180 mm]]) }
+  lamp = extrude(lamp_plan, 1.5 mm)
+  color lamp "#7fc98a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

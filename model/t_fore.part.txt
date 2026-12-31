@@ -1,0 +1,84 @@
+partdown 3
+part "Forearm, elbow to twist joint" {
+  material "PETG"
+  color "#c4633f"
+  // The planned weight with the twist motor, worm gear and bearings inside, not the weight of this solid
+  mass 860 g
+  made by print
+  or made by layup, material "Fiberglass" (density: 1800 kg/m3)
+  param length = 496 mm in 470..550 mm "Elbow to wrist"
+  // The end piece is 90 long; everything past here turns about the forearm's own line
+  let seam = length - 90 mm
+  // Two aluminum side plates carry the elbow from both sides, under thin printed covers. The upper arm folds in between them
+  // rough: more than half of each plate is meant to be cut away in triangles, which are not drawn
+  sketch plate_plan on yz(46 mm) { side_plate = slot(from: [0, 0], to: [0, 290 mm], width: 92 mm, end_width: 60 mm) }
+  side_plate = extrude(plate_plan, 2.5 mm)
+  color side_plate "#c3c8cc"
+  other_plate = mirror(side_plate, across: yz)
+  color other_plate "#c3c8cc"
+  sketch cheek_plan on yz(48.5 mm) { cheek = slot(from: [0, 0], to: [0, 290 mm], width: 92 mm, end_width: 60 mm) }
+  cheek = extrude(cheek_plan, 11.5 mm)
+  other_cheek = mirror(cheek, across: yz)
+  // Gearbox: ties the side plates together and holds the twist motor, worm and wheel
+  // why: the upper arm folds in between the plates up to 281 from the elbow, so none of this can sit any nearer to it
+  sketch bridge_plan on yz { bridge = rect(54 mm, 26 mm, center: [0, seam - 109 mm], corner: 12 mm) }
+  bridge = extrude(bridge_plan, 100 mm, both: true)
+  sketch gearbox_plan on yz { gearbox = rect(78 mm, 56 mm, center: [13 mm, seam - 77 mm], corner: 10 mm) }
+  gearbox = extrude(gearbox_plan, 52 mm, both: true)
+  // Tube that holds the two bearings
+  sketch house_plan on xy(seam - 60 mm) { house = circle(d: 52 mm) }
+  house = extrude(house_plan, 58 mm)
+  sketch bore_plan on xy(seam - 1 mm) { bore = circle(d: 43 mm) }
+  bore = cut(bore_plan, depth: 91 mm)
+  // Pocket behind the shaft's tail for the slip ring's flange, and a hole for its still end and the leads
+  sketch ring_pocket_plan on xy(seam - 86.5 mm) { ring_pocket = circle(d: 46 mm) }
+  ring_pocket = cut(ring_pocket_plan, depth: 9.5 mm)
+  sketch ring_tail_plan on xy(seam - 95 mm) { ring_tail = circle(d: 16 mm) }
+  ring_tail = cut(ring_tail_plan, depth: 18 mm)
+  // Twist motor, Damiao DM-J3507-2EC, 24 to 48 V version: 46 across, 38 long, lying crosswise. It sits on the side away from the folded upper arm
+  // why: it turns a worm, and the 40-tooth wheel can hardly push a worm backward, so the hand should stay put with the power off
+  sketch motor_plan on yz(-21.5 mm) { motor = circle(d: 46 mm, center: [28 mm, seam - 78 mm]) }
+  motor = extrude(motor_plan, 38 mm, down: true)
+  color motor "#3a3f44"
+  sketch worm_plan on yz { worm = circle(d: 15 mm, center: [28 mm, seam - 78 mm]) }
+  worm = extrude(worm_plan, 34 mm, both: true)
+  // rough: worm and wheel are drawn a little small, so that their teeth do not count as an overlap
+  color worm "#c3c8cc"
+  // why: two thin bearings, 50 apart, carry the hand and its load. The worm wheel only turns it
+  sketch bearing_plan on xy(seam - 60 mm) { bearing = circle(d: 43.4 mm) - circle(d: 30 mm) }
+  bearing = extrude(bearing_plan, 7 mm)
+  color bearing "#c3c8cc"
+  other_bearing = repeat(bearing, count: 2, by: [0, 0, 50 mm])
+  color other_bearing "#c3c8cc"
+  // Can for the elbow coil, let into this cheek: 5 leads side by side, about 1.75 turns. Its lid and drum are on the upper arm
+  sketch cap_plan on yz(60 mm) { cap = circle(d: 89 mm) }
+  cap = extrude(cap_plan, 9.5 mm)
+  color cap "#3a3f44"
+  sketch coil_room_plan on yz(69.5 mm) { coil_room = circle(d: 85 mm) }
+  coil_room = cut(coil_room_plan, depth: 18.5 mm)
+  // Covered channel sunk in this cheek, from the coil to the gearbox; a clamp sits at each end
+  sketch run_plan on yz(59 mm) { run = rect(14 mm, 258 mm, center: [0, 169 mm]) }
+  run = cut(run_plan, depth: 8 mm)
+  sketch run_lid_plan on yz(60 mm) { run_lid = rect(20 mm, 236 mm, center: [0, 168 mm], corner: 4 mm) }
+  run_lid = extrude(run_lid_plan, 1.2 mm)
+  color run_lid "#3a3f44"
+  // Bend through the bridge to the tail of the hollow twist shaft
+  duct = cut(along: [[55 mm, 0, 280 mm], [55 mm, 0, seam - 109 mm], [0, 0, seam - 109 mm], [0, 0, seam - 88 mm]], d: 11 mm, bend: 14 mm)
+  sketch far_plan on yz(-64 mm) { far = circle(d: 60 mm) }
+  far = extrude(far_plan, 4 mm)
+  color far "#c3c8cc"
+  // why: the motor sits inside the upper arm and turns the plate on the cap side; this side runs on its own bearing, so the
+  // hinge is held at both ends. Six screws clamp the bearing cover
+  sketch far_bolts_plan on yz(-66.5 mm) { far_bolts = repeat(circle(d: 7 mm), at: [[23 mm, 0], [11.5 mm, 19.92 mm], [-11.5 mm, 19.92 mm], [-23 mm, 0], [-11.5 mm, -19.92 mm], [11.5 mm, -19.92 mm]]) }
+  far_bolts = extrude(far_bolts_plan, 3 mm)
+  color far_bolts "#3a3f44"
+  // Soft edge with a pressure strip inside, down both side plates where they close on the upper arm. A folding cloth boot, not drawn, joins it to the pad on the upper arm
+  // The round end of the lock-side plate carries 120 teeth for the elbow lock, not drawn
+  sketch guard_plan on yz(47 mm) { guard = polygon([[-43 mm, 74 mm], [-51 mm, 74 mm], [-39 mm, 262 mm], [-30 mm, 262 mm]]) }
+  guard = extrude(guard_plan, 11 mm)
+  color guard "#e0c01e"
+  other_guard = mirror(guard, across: yz)
+  color other_guard "#e0c01e"
+  frame elbow = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame twist = place(origin: [0, 0, seam], z: [0, 0, 1], x: [1, 0, 0])
+}

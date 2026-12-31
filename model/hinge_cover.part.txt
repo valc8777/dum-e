@@ -1,0 +1,13 @@
+partdown 3
+part "Hinge cover" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 130 g
+  made by print
+  // One each side, mirrored: hides the balance spring, its crank and the fold motor. Lifts off with two quarter-turn studs
+  sketch out_plan on yz(80.2 mm) { out = polygon([[122.5 mm, 228 mm], [122.5 mm, 264 mm], [190 mm, 344 mm], [252 mm, 344 mm], [345 mm, 292 mm], [345 mm, 228 mm]], corner: 3 mm) }
+  shell_solid = extrude(out_plan, 57 mm)
+  sketch in_plan on yz(135.7 mm) { inside = polygon([[124 mm, 220 mm], [124 mm, 263.4 mm], [190.7 mm, 342.5 mm], [251.6 mm, 342.5 mm], [343.5 mm, 291.1 mm], [343.5 mm, 220 mm]]) }
+  hollow = cut(in_plan, depth: 58 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

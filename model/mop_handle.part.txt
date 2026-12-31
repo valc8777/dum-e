@@ -1,0 +1,28 @@
+partdown 3
+part "Flat mop handle" {
+  material "6061-T6"
+  color "#d9d6cc"
+  mass 400 g
+  made by print
+  // Light aluminium tube, bought mop frame on a swivel
+  // rough: size and place only; weight is a guess
+  // Funnel for the wrist's cone, the neck a rack fork holds, and the two lock-pin holes: same as the clamp hand
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [21 mm, 92 mm], [30 mm, 92 mm], [30 mm, 95 mm], [25 mm, 95 mm], [25 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  sketch stem_plan on xy(103 mm) { stem = circle(d: 22 mm) }
+  stem = extrude(stem_plan, 828 mm)
+  // Splash disc, cut away on the camera's side so the wrist camera still sees the working end
+  sketch disc_plan on xy(116 mm) { disc = circle(d: 127 mm) - rect(140 mm, 60 mm, center: [0, 54 mm]) }
+  disc = extrude(disc_plan, 3 mm)
+  color disc "#bcd3dc"
+  // Ball swivel: the handle can lean back and to the side while the pad stays flat. Size only; the pin through it is not drawn
+  sketch knuckle_half on xz { knuckle = polygon([[0, 919 mm], [3.106 mm, 919.409 mm], [6.000 mm, 920.608 mm], [8.485 mm, 922.515 mm], [10.392 mm, 925.000 mm], [11.591 mm, 927.894 mm], [12.000 mm, 931.000 mm], [11.591 mm, 934.106 mm], [10.392 mm, 937.000 mm], [8.485 mm, 939.485 mm], [6.000 mm, 941.392 mm], [3.106 mm, 942.591 mm], [0, 943 mm]]) }
+  knuckle = revolve(knuckle_half, axis: y)
+  color knuckle "#6f757a"
+  frame joint_x = place(origin: [0, 0, 931 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame joint_y = place(origin: [0, 0, 931 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

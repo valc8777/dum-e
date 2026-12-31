@@ -1,0 +1,13 @@
+partdown 3
+part "Distance scanner" {
+  material "PETG"
+  color "#3a3f44"
+  mass 60 g
+  bought
+  // RPLIDAR C1, 55.6 x 55.6 x 41.3 mm from its data sheet
+  sketch foot_plan on xy { foot = rect(55.6 mm, 55.6 mm, corner: 8 mm) }
+  foot_block = extrude(foot_plan, 21 mm)
+  sketch top_plan on xy(21 mm) { top = circle(d: 48 mm) }
+  top = extrude(top_plan, 20.3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

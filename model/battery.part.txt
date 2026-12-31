@@ -1,0 +1,16 @@
+partdown 3
+part "Battery" {
+  color "#3d6f8e"
+  mass 3900 g
+  bought
+  // Six Grin LiGo 10X modules, 36 V, 594 Wh, 55 x 78 x 89 mm and 640 g each from the maker's page, in a lift-out tray (tray weight is a guess)
+  sketch plan on xy { case = repeat(rect(55 mm, 89 mm, corner: 4 mm), at: [[-55.3 mm, 0], [0, 0], [55.3 mm, 0]]) }
+  case = extrude(plan, 78 mm)
+  sketch plan2 on xy(79 mm) { case = repeat(rect(55 mm, 89 mm, corner: 4 mm), at: [[-55.3 mm, 0], [0, 0], [55.3 mm, 0]]) }
+  case2 = extrude(plan2, 78 mm)
+  // Tray floor, and room on top for leads and a strap handle
+  sketch car on xy { c = rect(165.6 mm, 2 mm, center: [0, 46 mm]) + rect(165.6 mm, 12 mm, center: [0, -51 mm]) }
+  carrier = extrude(car, 157 mm)
+  color carrier "#e08a1e"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

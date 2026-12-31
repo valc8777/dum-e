@@ -1,0 +1,20 @@
+partdown 3
+part "Front wheel tubs" {
+  material "PP"
+  color "#b8b2a4"
+  made by thermoform
+  // Closed wall round each front wheel, so it cannot throw hair and dirt into the works
+  sketch low_plan on xy(52 mm) {
+    outer = repeat(circle(d: 222 mm), at: [[-160 mm, -251 mm], [160 mm, -251 mm]]) & rect(600 mm, 400 mm, center: [0, -340.5 mm])
+    inner = repeat(circle(d: 219 mm), at: [[-160 mm, -251 mm], [160 mm, -251 mm]]) & rect(600 mm, 400 mm, center: [0, -342 mm])
+    wall = outer - inner
+  }
+  low = extrude(low_plan, 30 mm)
+  sketch high_plan on xy(82 mm) {
+    outer = repeat(circle(d: 222 mm), at: [[-160 mm, -251 mm], [160 mm, -251 mm]]) & rect(600 mm, 400 mm, center: [0, -343.5 mm])
+    inner = repeat(circle(d: 219 mm), at: [[-160 mm, -251 mm], [160 mm, -251 mm]]) & rect(600 mm, 400 mm, center: [0, -345 mm])
+    wall = outer - inner - rect(290 mm, 60 mm, center: [0, -388 mm])
+  }
+  high = extrude(high_plan, 81 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

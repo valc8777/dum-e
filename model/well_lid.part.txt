@@ -1,0 +1,14 @@
+partdown 3
+part "Deck pocket lid" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 80 g
+  made by print
+  // Hinged at the back, opens flat onto the rear deck; a small motor opens it and a spring shuts it
+  sketch lid_plan on xy(225.5 mm) { lid = rect(119 mm, 83 mm, center: [199 mm, 86 mm], corner: 5 mm) }
+  lid = extrude(lid_plan, 2.5 mm)
+  // Flap over the dip for the hand camera
+  sketch flap_plan on xy(213.5 mm) { flap = rect(82 mm, 1.5 mm, center: [199 mm, 45.25 mm]) }
+  flap = extrude(flap_plan, 13 mm)
+  frame hinge = place(origin: [199 mm, 127 mm, 228 mm], z: [-1, 0, 0], x: [0, -1, 0])
+}

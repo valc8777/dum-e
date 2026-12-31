@@ -1,0 +1,45 @@
+partdown 3
+part "Upper arm twist" {
+  material "6061-T6"
+  color "#9a9fa4"
+  mass 1110 g
+  made by machine
+  // Short piece from the shoulder joint to a motor that twists the arm about its own length, as an upper arm does
+  // rough: size and place only
+  sketch hub_plan on yz { hub = circle(d: 104 mm) + rect(90 mm, 84 mm, center: [0, 42 mm]) }
+  hub = extrude(hub_plan, 91 mm, both: true)
+  // Can round the twist motor for the twist coil: 8 leads side by side, about 2.5 turns
+  sketch ring_plan on xy(74 mm) { ring = circle(d: 106 mm) }
+  ring = extrude(ring_plan, 32 mm)
+  color ring "#3a3f44"
+  // Hollow drum through the shoulder's side: the shoulder coil winds on it and its leads come in through the middle
+  sketch drum_plan on yz(-78.5 mm) { drum = circle(d: 56 mm) - circle(d: 48 mm) }
+  drum = extrude(drum_plan, 34 mm)
+  color drum "#c3c8cc"
+  sketch drum_slot_plan on xz { drum_slot = rect(13 mm, 14 mm, center: [-70 mm, 26 mm]) }
+  drum_slot = cut(drum_slot_plan, depth: 16 mm, both: true)
+  sketch throat_plan on yz(-20 mm) { throat = circle(d: 48 mm) }
+  throat = cut(throat_plan, depth: 26 mm)
+  duct = cut(along: [[-33 mm, 0, 0], [-33 mm, 0, 52 mm], [-45 mm, 0, 70 mm], [-45 mm, 0, 84 mm]], d: 11 mm, bend: 14 mm)
+  // Power-off lock, drawn open. Near-square teeth (5 degree flanks) hold themselves shut under load; ordinary gear teeth would push the pawl out
+  // Each pawl has its own 6 N spring, pull coil and "shut" switch, and any one of them holds the arm
+  // Two pawls half a tooth apart, on a 108-tooth ring on the upper arm's neck
+  sketch roll_pawl_plan on xy(106 mm) { roll_pawl = polygon([[-18.28 mm, -44.40 mm], [-21.79 mm, -58.46 mm], [-8.21 mm, -61.85 mm], [-4.70 mm, -47.78 mm]]) + polygon([[4.70 mm, -47.78 mm], [8.21 mm, -61.85 mm], [21.79 mm, -58.46 mm], [18.28 mm, -44.40 mm]]) }
+  roll_pawl = extrude(roll_pawl_plan, 5 mm)
+  color roll_pawl "#c3c8cc"
+  sketch roll_foot_plan on xy(98 mm) { roll_foot = polygon([[-21.32 mm, -44.15 mm], [-32.69 mm, -89.76 mm], [-13.28 mm, -94.60 mm], [-1.91 mm, -48.99 mm]]) + polygon([[1.91 mm, -48.99 mm], [13.28 mm, -94.60 mm], [32.69 mm, -89.76 mm], [21.32 mm, -44.15 mm]]) }
+  roll_foot = extrude(roll_foot_plan, 7 mm)
+  color roll_foot "#e08a1e"
+  sketch roll_box_plan on xy(100 mm) { roll_box = polygon([[-24.70 mm, -57.74 mm], [-33.41 mm, -92.67 mm], [-14.01 mm, -97.51 mm], [-5.30 mm, -62.58 mm]]) + polygon([[5.30 mm, -62.58 mm], [14.01 mm, -97.51 mm], [33.41 mm, -92.67 mm], [24.70 mm, -57.74 mm]]) }
+  roll_box = extrude(roll_box_plan, 20 mm)
+  color roll_box "#e08a1e"
+  // Red hand lever, lifts one pawl at a time
+  sketch roll_lever_plan on xy(104 mm) { roll_lever = polygon([[-30.00 mm, -101.00 mm], [-30.00 mm, -108.00 mm], [30.00 mm, -108.00 mm], [30.00 mm, -101.00 mm]]) }
+  roll_lever = extrude(roll_lever_plan, 10 mm)
+  color roll_lever "#c8201e"
+  // Room for the twist coil, cut last so that nothing reaches into it
+  sketch coil_room_plan on xy(106 mm) { coil_room = circle(d: 102 mm) - circle(d: 57.4 mm) }
+  coil_room = cut(coil_room_plan, depth: 29 mm)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame out = place(origin: [0, 0, 166 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

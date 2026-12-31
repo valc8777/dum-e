@@ -1,0 +1,31 @@
+partdown 3
+part "Neck fork" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 220 g
+  made by print
+  or made by bend, material "6061-T6"
+  // Holds the head by its two ends; a second small motor on one side tips it up and down
+  sketch fork_plan on xz(-15 mm) { fork = rect(180 mm, 8 mm, center: [0, 4 mm], corner: 2 mm) + rect(8 mm, 74 mm, center: [86 mm, 37 mm], corner: 2 mm) + rect(8 mm, 74 mm, center: [-86 mm, 37 mm], corner: 2 mm) }
+  fork = extrude(fork_plan, 30 mm)
+  sketch motor_plan on yz(90 mm) { motor = rect(26 mm, 47 mm, center: [0, 50 mm], corner: 4 mm) }
+  motor = extrude(motor_plan, 36 mm)
+  color motor "#3a3f44"
+  // why: a matching housing on the other side, so the head looks the same from both sides. It holds the free bearing and the head's plug
+  bearing_box = mirror(motor, across: yz)
+  color bearing_box "#3a3f44"
+  // Clamp for the leads, over the hole in the wire can's lid. It turns with the head
+  sketch lead_clamp_plan on xy { lead_clamp = rect(14 mm, 22 mm, center: [0, -26 mm], corner: 2 mm) }
+  lead_clamp = extrude(lead_clamp_plan, 8 mm)
+  sketch lead_hole_plan on xy(8 mm) { lead_hole = circle(d: 9 mm, center: [0, -28 mm]) }
+  lead_hole = cut(lead_hole_plan, depth: 8 mm)
+  // Covered channel along the front of the fork to the bearing box, and the same on the motor's side for its own lead
+  sketch run_plan on xz(15 mm) { run = rect(180 mm, 8 mm, center: [0, 4 mm]) + rect(8 mm, 66 mm, center: [86 mm, 33 mm]) + rect(8 mm, 66 mm, center: [-86 mm, 33 mm]) }
+  run = extrude(run_plan, 5 mm)
+  color run "#3a3f44"
+  // Hollow middle of the free bearing: the leads go through it into the head, clamped at the outer end of this box
+  sketch tip_way_plan on yz(-81 mm) { tip_way = circle(d: 12 mm, center: [0, 60 mm]) }
+  tip_way = cut(tip_way_plan, depth: 41 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, 60 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

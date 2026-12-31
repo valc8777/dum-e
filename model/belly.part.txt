@@ -1,0 +1,23 @@
+partdown 3
+part "Belly pan" {
+  material "PP"
+  color "#b8b2a4"
+  mass 250 g
+  made by cut
+  // Smooth plastic sheet, 2 mm, that wipes clean. Weight is a guess. The middle is a separate pan that slides out the back
+  // Closes the bottom; screws up into the lower rails. Open around the four wheels
+  sketch plan on xy(50 mm) {
+    pan = polygon([[-281 mm, -366 mm], [281 mm, -366 mm], [281 mm, 321 mm], [-281 mm, 321 mm]], corner: [134 mm, 134 mm, 76 mm, 76 mm])
+    wells = repeat(circle(d: 222 mm), at: [[-160 mm, -251 mm], [160 mm, -251 mm]])
+    // also open under the chain, which hangs a hair lower than the pan
+    arches = repeat(rect(118 mm, 172 mm), at: [[-257 mm, 243 mm], [257 mm, 243 mm]])
+    middle = rect(400 mm, 470 mm, center: [0, 101 mm])
+    skin = pan - wells - arches - middle
+  }
+  skin = extrude(plan, 2 mm)
+  sketch feet_plan on xy(56 mm) { holes = repeat(rect(24 mm, 24 mm), at: [[45 mm, -320 mm], [-45 mm, -320 mm], [271 mm, -190 mm], [-271 mm, -190 mm]]) }
+  feet_cut = cut(feet_plan, depth: 12 mm)
+  sketch drain_plan on xy(56 mm) { holes = repeat(circle(d: 9 mm), at: [[30 mm, -300 mm], [-30 mm, -300 mm]]) }
+  drain_cut = cut(drain_plan, depth: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Balance spring" {
+  material "4140 steel"
+  color "#3a3f44"
+  mass 330 g
+  bought
+  // Gas spring, about 1,650 N out and 2,000 N in, 31 mm of travel. One each side; together they carry about nine tenths of the lift's weight as it folds
+  // rough: no product chosen; ACE's GS-28 size reaches this force. Loses about 1 to 2 percent a year and changes 3.4 percent per 10 C
+  sketch eye_plan on yz(-10 mm) { eye = circle(d: 24 mm) - circle(d: 12.4 mm) }
+  eye = extrude(eye_plan, 20 mm)
+  sketch tube_plan on xy(9 mm) { tube = circle(d: 28 mm) - circle(d: 13 mm) }
+  tube = extrude(tube_plan, 77 mm)
+  sketch eye_clear_plan on yz(-20 mm) { clear = circle(d: 12.4 mm) }
+  eye_clear = cut(eye_clear_plan, depth: 60 mm, both: true)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

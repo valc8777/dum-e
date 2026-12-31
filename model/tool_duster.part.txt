@@ -1,0 +1,23 @@
+partdown 3
+part "Duster tool" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 170 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // rough: size and place only
+  // Funnel for the wrist's cone, and the neck the hold-down bar catches: the same on every hand and tool
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [33 mm, 70.5 mm], [33 mm, 78 mm], [23 mm, 78 mm], [23 mm, 92 mm], [33 mm, 92 mm], [33 mm, 102 mm], [0, 102 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  // Two lock pins from the wrist slide into these, one from each side
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  // Washable microfibre sleeve on a round core, for shelves, blinds and lamps
+  sketch stem_plan on xy(101 mm) { stem = circle(d: 18 mm) }
+  stem = extrude(stem_plan, 32 mm)
+  sketch sleeve_half on xz { half = polygon([[0, 130 mm], [18 mm, 130 mm], [22 mm, 138 mm], [22 mm, 246 mm], [15 mm, 256 mm], [0, 258 mm]]) }
+  sleeve = revolve(sleeve_half, axis: y)
+  color sleeve "#5fa8b8"
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Scoop tool" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 220 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // rough: size and place only
+  // Funnel for the wrist's cone, and the neck the hold-down bar catches: the same on every hand and tool
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [33 mm, 70.5 mm], [33 mm, 78 mm], [23 mm, 78 mm], [23 mm, 92 mm], [33 mm, 92 mm], [33 mm, 102 mm], [0, 102 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  // Two lock pins from the wrist slide into these, one from each side
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  // Dustpan: one arm holds it while the other sweeps crumbs in with the wiping pad's brush edge
+  sketch neck_plan on xy(101 mm) { neck = rect(60 mm, 24 mm, corner: 6 mm) }
+  neck = extrude(neck_plan, 16 mm)
+  sketch pan_plan on xy(115 mm) { pan = rect(110 mm, 34 mm, corner: 6 mm) }
+  pan = extrude(pan_plan, 94 mm)
+  sketch inside_plan on xy(209 mm) { inside = rect(104 mm, 34 mm, center: [0, 5 mm]) }
+  inside = cut(inside_plan, depth: 89 mm)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

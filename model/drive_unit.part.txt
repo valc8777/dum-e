@@ -1,0 +1,44 @@
+partdown 3
+part "Wheel drive, right side" {
+  material "5052-H32"
+  color "#6f8fa8"
+  // The wheel's weight hangs on its own 12 mm axle in two bearings; a chain links it to the motor
+  // Sizes from maker pages: goBILDA motor, 14-tooth 8 mm chain wheels, 34-link chain (80 mm apart), 12 mm axle and bearings
+  mass 1130 g
+  com [185 mm, 215 mm, 105 mm]
+  made by cut
+  // Motor length behind its face, from goBILDA's drawing of the 5203; the long-shaft 5204 is assumed the same
+  param motor_len = 125.1 mm in 90..135 mm "Motor length"
+  sketch inner_plan on yz(202.8 mm) { plate = rect(150 mm, 140 mm, center: [235 mm, 120 mm]) - rect(56 mm, 44 mm, center: [266 mm, 138 mm], corner: 8 mm) - circle(d: 32 mm, center: [250 mm, 75 mm]) - circle(d: 24 mm, center: [183.9 mm, 120 mm]) }
+  inner = extrude(inner_plan, 3.2 mm)
+  sketch outer_plan on yz(226 mm) { plate = rect(150 mm, 140 mm, center: [235 mm, 120 mm]) - rect(56 mm, 44 mm, center: [266 mm, 138 mm], corner: 8 mm) - circle(d: 32 mm, center: [250 mm, 75 mm]) - circle(d: 14 mm, center: [183.9 mm, 120 mm]) }
+  outer = extrude(outer_plan, 3.2 mm)
+  sketch bearing_plan on yz(198 mm) { ring = circle(d: 32 mm, center: [250 mm, 75 mm]) }
+  bearing_in = extrude(bearing_plan, 10 mm)
+  sketch bearing2_plan on yz(224.5 mm) { ring = circle(d: 32 mm, center: [250 mm, 75 mm]) }
+  bearing_out = extrude(bearing2_plan, 10 mm)
+  color bearing_in "#3a3f44"
+  color bearing_out "#3a3f44"
+  // Axle out to the wheel, 96 mm
+  sketch axle_plan on yz(178 mm) { axle = circle(d: 12 mm, center: [250 mm, 75 mm]) }
+  axle = extrude(axle_plan, 96 mm)
+  // Motor shaft, cut to length, with its far end in a small bearing in the outer plate
+  sketch shaft_plan on yz(200 mm) { shaft = circle(d: 8 mm, center: [183.9 mm, 120 mm]) }
+  shaft = extrude(shaft_plan, 32 mm)
+  sketch small_bearing_plan on yz(226 mm) { ring = circle(d: 14 mm, center: [183.9 mm, 120 mm]) }
+  small_bearing = extrude(small_bearing_plan, 5 mm)
+  color small_bearing "#3a3f44"
+  // Chain wheels between the plates
+  sketch pulley_plan on yz(210.6 mm) { wheels = repeat(circle(d: 39.9 mm), at: [[250 mm, 75 mm], [183.9 mm, 120 mm]]) }
+  pulleys = extrude(pulley_plan, 10.8 mm)
+  color pulleys "#3a3f44"
+  // rough: the chain as one flat loop
+  sketch chain_plan on yz(214.5 mm) { loop = slot(from: [250 mm, 75 mm], to: [183.9 mm, 120 mm], width: 43 mm) - slot(from: [250 mm, 75 mm], to: [183.9 mm, 120 mm], width: 36 mm) }
+  chain = extrude(chain_plan, 3 mm)
+  color chain "#8a8f94"
+  // Motor, inside the base
+  sketch motor_plan on yz(201.25 mm - motor_len) { motor = circle(d: 37.5 mm, center: [183.9 mm, 120 mm]) }
+  motor = extrude(motor_plan, motor_len)
+  color motor "#d9a441"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

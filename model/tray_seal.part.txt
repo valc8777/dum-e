@@ -1,0 +1,13 @@
+partdown 3
+part "Battery hatch and drains" {
+  material "PETG"
+  color "#3a3f44"
+  mass 150 g
+  made by print
+  // Hatch over the battery, on a gasket, with four quarter-turn screws; and a drain tube down through the base at each side of the tray front
+  sketch hatch_plan on xy(200 mm) { hatch = rect(178 mm, 184 mm, center: [161 mm, -60 mm], corner: 3 mm) & polygon([[-250.5 mm, -335 mm], [250.5 mm, -335 mm], [250.5 mm, 39.5 mm], [-250.5 mm, 39.5 mm]], corner: [103 mm, 103 mm, 44.5 mm, 44.5 mm]) }
+  hatch = extrude(hatch_plan, 2 mm)
+  sketch lip_plan on xy(200 mm) { lip = repeat(circle(d: 8 mm) - circle(d: 6 mm), at: [[30 mm, -300 mm], [-30 mm, -300 mm]]) }
+  drains = extrude(lip_plan, 152 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

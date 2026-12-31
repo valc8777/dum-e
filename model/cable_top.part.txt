@@ -1,0 +1,20 @@
+partdown 3
+part "Cable chain, moving length" {
+  material "PETG"
+  color "#1d1f22"
+  mass 250 g
+  bought
+  // igus series 06, 30 wide: 37 x 15 outside, 30 x 10.5 inside, maker's data sheet for 06.30.038.0
+  // rough: drawn as a hollow shell, because in this model the chain's other drawn length slides up inside it. The real chain does not telescope
+  sketch plan on xy(-436 mm) { strip = rect(37 mm, 15 mm, center: [0, 33.75 mm]) - rect(35 mm, 13 mm, center: [0, 33.75 mm]) }
+  strip = extrude(plan, 61 mm)
+  // Clamp at the chain's moving end
+  sketch clamp_plan on xy(-375 mm) { clamp = rect(37 mm, 15 mm, center: [0, 33.75 mm]) - rect(35 mm, 13 mm, center: [0, 33.75 mm]) }
+  clamp = extrude(clamp_plan, 12 mm)
+  color clamp.sides "#e08a1e"
+  // Smooth sleeve, 330 mm: no links and no clamps, so every lead can turn about its own line as the waist turns
+  sketch sleeve_plan on xy(-363 mm) { sleeve = rect(37 mm, 15 mm, center: [0, 33.75 mm]) - rect(35 mm, 13 mm, center: [0, 33.75 mm]) }
+  sleeve = extrude(sleeve_plan, 330 mm)
+  color sleeve.sides "#3a3f44"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

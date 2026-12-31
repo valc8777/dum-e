@@ -1,0 +1,18 @@
+partdown 3
+part "Fan and grip screens" {
+  material "PETG"
+  color "#3a3f44"
+  mass 150 g
+  made by print
+  // One quiet 60 mm fan: air comes in at the left grip and leaves at the right. Matching screens, so both sides look the same
+  sketch screen_plan on yz(257 mm) { screen = rect(119 mm, 38 mm, center: [-14.5 mm, 151 mm]) }
+  screen_r = extrude(screen_plan, 2 mm)
+  sketch screen_l_plan on yz(-259 mm) { screen = rect(119 mm, 38 mm, center: [-14.5 mm, 151 mm]) }
+  screen_l = extrude(screen_l_plan, 2 mm)
+  // Washable foam behind the left screen only, then the fan, blowing into the side box
+  sketch foam_plan on yz(-257 mm) { foam = rect(119 mm, 38 mm, center: [-14.5 mm, 151 mm]) }
+  foam = extrude(foam_plan, 7.5 mm)
+  sketch fan_plan on yz(-249 mm) { fan = rect(60 mm, 60 mm, center: [0, 116 mm]) - circle(d: 54 mm, center: [0, 116 mm]) + circle(d: 24 mm, center: [0, 116 mm]) }
+  fan = extrude(fan_plan, 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

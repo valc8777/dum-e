@@ -1,0 +1,12 @@
+partdown 3
+part "Slide-out pan" {
+  material "PP"
+  color "#b8b2a4"
+  made by cut
+  // Middle of the underside: pulls out the back with no tools, to tap out and rinse. Side runners and catch not drawn
+  sketch plan on xy(50 mm) { pan = rect(390 mm, 458 mm, center: [0, 97 mm], corner: 6 mm) - repeat(circle(d: 20 mm), at: [[-150 mm, 305 mm], [150 mm, 305 mm]]) }
+  pan = extrude(plan, 2 mm)
+  sketch lip_plan on xy(50 mm) { lip = rect(130 mm, 10 mm, center: [0, 327 mm], corner: 3 mm) }
+  lip = extrude(lip_plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

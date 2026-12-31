@@ -1,0 +1,24 @@
+partdown 3
+part "Neck wire can" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 45 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // The still half: a shallow round tray on top of the turning motor. The head's wires lie in it as a loose flat coil, so they wind and unwind instead of twisting
+  sketch tray_plan on xy(-4 mm) { tray = circle(d: 94 mm) }
+  tray = extrude(tray_plan, 16 mm)
+  soft = chamfer(edges(tray.start, tray.sides), 3 mm)
+  // Coil room: 91 mm across, for 560 mm of wire. On paper that allows 266 degrees of turn, and the head needs 240
+  sketch room_plan on xy(12 mm) { room = circle(d: 91 mm) }
+  room = cut(room_plan, depth: 13 mm)
+  // Hole for the motor's round output
+  sketch horn_hole_plan on xy(12 mm) { horn_hole = circle(d: 28 mm) }
+  horn_hole = cut(horn_hole_plan, depth: 20 mm)
+  // Wires come up in front of the motor and enter here, at the outside of the coil
+  sketch inlet_plan on xy(-14 mm) { inlet = rect(16 mm, 12 mm, center: [0, -36 mm], corner: 3 mm) }
+  inlet = extrude(inlet_plan, 10.5 mm)
+  sketch inlet_way_plan on xy(12 mm) { inlet_way = circle(d: 9 mm, center: [0, -36 mm]) }
+  inlet_way = cut(inlet_way_plan, depth: 30 mm)
+  frame turn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

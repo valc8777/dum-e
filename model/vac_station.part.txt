@@ -1,0 +1,13 @@
+partdown 3
+part "Vacuum's own station" {
+  material "PETG"
+  color "#3a3f44"
+  mass 8.5 kg
+  bought
+  // Plain stand-in: Samsung lists 11.8 x 45.9 x 11.8 in and 25 lb with the vacuum on it. The shape inside that size is a guess
+  sketch foot_plan on xy { foot = rect(300 mm, 300 mm, center: [-600.0 mm, 652.0 mm]) }
+  foot = extrude(foot_plan, 24 mm)
+  sketch post_plan on xy(20 mm) { post = rect(180 mm, 92 mm, center: [-600.0 mm, 756.0 mm]) }
+  post = extrude(post_plan, 1100 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

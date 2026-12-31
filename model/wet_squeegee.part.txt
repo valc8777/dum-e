@@ -1,0 +1,30 @@
+partdown 3
+part "Squeegee and cloth" {
+  material "PETG"
+  color "#d9d6cc"
+  mass 450 g
+  made by print
+  // Soft rubber lip 10 in wide for windows and mirrors, with a washable drying cloth on its back
+  // rough: size and place only; weight is a guess
+  // Funnel for the wrist's cone, the neck a rack fork holds, and the two lock-pin holes: same as the clamp hand
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [21 mm, 92 mm], [30 mm, 92 mm], [30 mm, 95 mm], [25 mm, 95 mm], [25 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  sketch stem_plan on xy(103 mm) { stem = circle(d: 18 mm) }
+  stem = extrude(stem_plan, 282 mm)
+  // Splash disc, cut away on the camera's side so the wrist camera still sees the working end
+  sketch disc_plan on xy(116 mm) { disc = circle(d: 127 mm) - rect(140 mm, 60 mm, center: [0, 54 mm]) }
+  disc = extrude(disc_plan, 3 mm)
+  color disc "#bcd3dc"
+  sketch bar_plan on xy(383 mm) { bar = rect(22 mm, 254 mm, corner: 6 mm) }
+  bar = extrude(bar_plan, 48 mm)
+  sketch cloth_plan on xy(385 mm) { cloth = rect(12 mm, 246 mm, center: [16 mm, 0], corner: 4 mm) }
+  cloth = extrude(cloth_plan, 46 mm)
+  color cloth "#5fa8b8"
+  sketch lip_plan on xy(431 mm) { lip = rect(6 mm, 254 mm, corner: 2.9 mm) }
+  lip = extrude(lip_plan, 24 mm)
+  color lip "#3a3f44"
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

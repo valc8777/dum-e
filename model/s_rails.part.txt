@@ -1,0 +1,110 @@
+partdown 3
+part "Frame rails, self-folding" {
+  material "6061-T6"
+  color "#c3c8cc"
+  // Written by tools/hexapod/frame.py: change the sizes there, not here
+  mass 4058 g
+  com [0 mm, 17 mm, 141 mm]
+  made by saw
+  // long upper R
+  sketch s0 on xy(170 mm) { r = rect(20 mm, 535 mm, center: [65.0 mm, -62.5 mm]) }
+  b0 = extrude(s0, 20 mm)
+  // long upper L
+  sketch s1 on xy(170 mm) { r = rect(20 mm, 535 mm, center: [-65.0 mm, -62.5 mm]) }
+  b1 = extrude(s1, 20 mm)
+  // side R
+  sketch s2 on xy(170 mm) { r = rect(20 mm, 360 mm, center: [271.0 mm, -50.0 mm]) }
+  b2 = extrude(s2, 20 mm)
+  // side L
+  sketch s3 on xy(170 mm) { r = rect(20 mm, 360 mm, center: [-271.0 mm, -50.0 mm]) }
+  b3 = extrude(s3, 20 mm)
+  // front cross R
+  sketch s4 on xy(170 mm) { r = rect(170 mm, 20 mm, center: [160.0 mm, -300.0 mm]) }
+  b4 = extrude(s4, 20 mm)
+  // front cross L
+  sketch s5 on xy(170 mm) { r = rect(170 mm, 20 mm, center: [-160.0 mm, -300.0 mm]) }
+  b5 = extrude(s5, 20 mm)
+  // swivel cross R
+  sketch s6 on xy(170 mm) { r = rect(186 mm, 20 mm, center: [168.0 mm, -200.0 mm]) }
+  b6 = extrude(s6, 20 mm)
+  // swivel cross L
+  sketch s7 on xy(170 mm) { r = rect(186 mm, 20 mm, center: [-168.0 mm, -200.0 mm]) }
+  b7 = extrude(s7, 20 mm)
+  // middle cross R
+  sketch s8 on xy(170 mm) { r = rect(201 mm, 20 mm, center: [180.5 mm, 140.0 mm]) }
+  b8 = extrude(s8, 20 mm)
+  // middle cross L
+  sketch s9 on xy(170 mm) { r = rect(201 mm, 20 mm, center: [-180.5 mm, 140.0 mm]) }
+  b9 = extrude(s9, 20 mm)
+  // wheel box top R
+  sketch s10 on xy(170 mm) { r = rect(20 mm, 160 mm, center: [216.0 mm, 230.0 mm]) }
+  b10 = extrude(s10, 20 mm)
+  // wheel box top L
+  sketch s11 on xy(170 mm) { r = rect(20 mm, 160 mm, center: [-216.0 mm, 230.0 mm]) }
+  b11 = extrude(s11, 20 mm)
+  // rear upper cross
+  sketch s12 on xy(170 mm) { r = rect(402.5 mm, 20 mm, center: [0.0 mm, 215.0 mm]) }
+  b12 = extrude(s12, 20 mm)
+  // nose cross
+  sketch s13 on xy(170 mm) { r = rect(110 mm, 20 mm, center: [0.0 mm, -320.0 mm]) }
+  b13 = extrude(s13, 20 mm)
+  // long lower R
+  sketch s14 on xy(60 mm) { r = rect(20 mm, 325 mm, center: [65.0 mm, 42.5 mm]) }
+  b14 = extrude(s14, 20 mm)
+  // long lower L
+  sketch s15 on xy(60 mm) { r = rect(20 mm, 325 mm, center: [-65.0 mm, 42.5 mm]) }
+  b15 = extrude(s15, 20 mm)
+  // front lower cross
+  sketch s16 on xy(60 mm) { r = rect(562 mm, 20 mm, center: [0.0 mm, -130.0 mm]) }
+  b16 = extrude(s16, 20 mm)
+  // rear lower cross
+  sketch s17 on xy(60 mm) { r = rect(402.5 mm, 20 mm, center: [0.0 mm, 215.0 mm]) }
+  b17 = extrude(s17, 20 mm)
+  // low side R
+  sketch s18 on xy(60 mm) { r = rect(20 mm, 300 mm, center: [216.0 mm, 30.0 mm]) }
+  b18 = extrude(s18, 20 mm)
+  // low side L
+  sketch s19 on xy(60 mm) { r = rect(20 mm, 300 mm, center: [-216.0 mm, 30.0 mm]) }
+  b19 = extrude(s19, 20 mm)
+  // wheel box end spacer R
+  sketch s20 on xy(60 mm) { r = rect(20 mm, 20 mm, center: [216.0 mm, 300.0 mm]) }
+  b20 = extrude(s20, 20 mm)
+  // wheel box end spacer L
+  sketch s21 on xy(60 mm) { r = rect(20 mm, 20 mm, center: [-216.0 mm, 300.0 mm]) }
+  b21 = extrude(s21, 20 mm)
+  // upright front R
+  sketch s22 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [65.0 mm, -130.0 mm]) }
+  b22 = extrude(s22, 90 mm)
+  // upright front L
+  sketch s23 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [-65.0 mm, -130.0 mm]) }
+  b23 = extrude(s23, 90 mm)
+  // upright corner R
+  sketch s24 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [271.0 mm, -130.0 mm]) }
+  b24 = extrude(s24, 90 mm)
+  // upright corner L
+  sketch s25 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [-271.0 mm, -130.0 mm]) }
+  b25 = extrude(s25, 90 mm)
+  // upright rear R
+  sketch s26 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [65.0 mm, 215.0 mm]) }
+  b26 = extrude(s26, 90 mm)
+  // upright rear L
+  sketch s27 on xy(80 mm) { r = rect(20 mm, 20 mm, center: [-65.0 mm, 215.0 mm]) }
+  b27 = extrude(s27, 90 mm)
+  // hinge rail R
+  sketch s28 on xy(170 mm) { r = rect(20 mm, 61.81999999999999 mm, center: [65.0 mm, 259.09000000000003 mm]) }
+  b28 = extrude(s28, 20 mm)
+  // hinge rail L
+  sketch s29 on xy(170 mm) { r = rect(20 mm, 61.81999999999999 mm, center: [-65.0 mm, 259.09000000000003 mm]) }
+  b29 = extrude(s29, 20 mm)
+  // rear top cross
+  sketch s30 on xy(170 mm) { r = rect(402.5 mm, 20 mm, center: [0.0 mm, 300.0 mm]) }
+  b30 = extrude(s30, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift_foot = place(origin: [0, 130 mm, 60 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame drive_r = place(origin: [236 mm, 250 mm, 75 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame drive_l = place(origin: [-236 mm, 250 mm, 75 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame swivel_r = place(origin: [160 mm, -251 mm, 165.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame swivel_l = place(origin: [-160 mm, -251 mm, 165.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame scanner_spot = place(origin: [0, -339 mm, 114 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_spot = place(origin: [0, 270 mm, 60 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

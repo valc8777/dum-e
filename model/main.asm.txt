@@ -1,0 +1,11 @@
+partdown 3
+assembly "DUM-E" {
+  // Size model only. Front is toward -Y.
+  // One row: the robot, its dock and tool rack
+  use duo = assembly("duo.asm")
+  joint duo_stand = fixed(world, duo.body.base, same_way: true)
+  // Charging dock and tool rack, beside the robot. All its tools live here, off the robot
+  frame rack_spot = place(origin: [1050 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use rack = assembly("rack.asm")
+  joint rack_stand = fixed(rack_spot, rack.dock.base, same_way: true)
+}

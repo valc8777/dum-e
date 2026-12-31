@@ -1,0 +1,10 @@
+partdown 3
+part "Chain caps" {
+  material "PP"
+  color "#b8b2a4"
+  made by cut
+  // Closes the opening under each chain. why: stops 288 mm back, so the rear anti-tip foot passes behind it
+  sketch plan on xy(47 mm) { caps = repeat(rect(34 mm, 131 mm, corner: 4 mm), at: [[-216 mm, 222.5 mm], [216 mm, 222.5 mm]]) }
+  caps = extrude(plan, 2.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

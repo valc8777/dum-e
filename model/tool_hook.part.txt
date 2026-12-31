@@ -1,0 +1,25 @@
+partdown 3
+part "Hook and fingertip tool" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 190 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // rough: size and place only
+  // Funnel for the wrist's cone, and the neck the hold-down bar catches: the same on every hand and tool
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [33 mm, 70.5 mm], [33 mm, 78 mm], [23 mm, 78 mm], [23 mm, 92 mm], [33 mm, 92 mm], [33 mm, 102 mm], [0, 102 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  // Two lock pins from the wrist slide into these, one from each side
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  // Straight stem with a soft rubber fingertip for switches and appliance buttons
+  sketch stem_plan on xy(101 mm) { stem = circle(d: 18 mm) }
+  stem = extrude(stem_plan, 139 mm)
+  sketch tip_half on xz { half = polygon([[0, 238 mm], [9 mm, 238 mm], [11 mm, 246 mm], [7 mm, 254 mm], [0, 257 mm]]) }
+  tip = revolve(tip_half, axis: y)
+  color tip "#3a3f44"
+  // Rounded hook on the side for bag straps, basket handles and drawer pulls
+  hook = tube(along: spline([[0, 0, 200 mm], [14 mm, 0, 198 mm], [24 mm, 0, 188 mm], [26 mm, 0, 174 mm], [24 mm, 0, 158 mm]]), d: 10 mm)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

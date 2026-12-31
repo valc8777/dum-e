@@ -1,0 +1,11 @@
+partdown 3
+part "Lift inner tube" {
+  material "1018 steel"
+  color "#c3c8cc"
+  mass 1000 g
+  bought
+  // 2.77 x 1.59 in from the maker's data sheet; length is a guess
+  sketch plan on xy { tube_shape = rect(70.4 mm, 40.4 mm, corner: 2 mm) - rect(66 mm, 36 mm, corner: 1 mm) }
+  tube_body = extrude(plan, 540 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

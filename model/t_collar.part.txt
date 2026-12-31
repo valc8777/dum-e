@@ -1,0 +1,37 @@
+partdown 3
+part "Hinge collar" {
+  material "6061-T6"
+  color "#e08a1e"
+  mass 1400 g
+  // Clamps round the lift post and turns on the hinge pin
+  made by machine
+  sketch ring on xy(290 mm) { ring = rect(104 mm, 126 mm, center: [0, 202 mm], corner: 8 mm) - rect(82 mm, 140 mm, center: [0, 219.2 mm]) }
+  ring_solid = extrude(ring, 50 mm)
+  // Hinge pins, 16 mm steel, one each side; they carry the lift and the balance springs' cranks
+  sketch pin on yz(42 mm) { pin = circle(d: 16 mm, center: [245 mm, 315 mm]) }
+  pin_r = extrude(pin, 38.5 mm)
+  color pin_r "#c3c8cc"
+  pin_l = mirror(pin_r, across: yz)
+  color pin_l "#c3c8cc"
+  // Lock sector each side: the two pins on the frame drop into matching holes at 0, 10, 20 and 30 degrees
+  // why: the lift can lean over a counter and stay locked there. Its motor never holds the load
+  sketch sector_plan on yz(62 mm) { sector = polygon([[176.23 mm, 215.44 mm], [166.20 mm, 223.17 mm], [157.04 mm, 231.91 mm], [148.83 mm, 241.56 mm], [141.68 mm, 252.02 mm], [135.67 mm, 263.16 mm], [130.85 mm, 274.88 mm], [127.28 mm, 287.03 mm], [125.00 mm, 299.49 mm], [124.03 mm, 312.11 mm], [124.40 mm, 324.77 mm], [183.20 mm, 320.01 mm], [183.51 mm, 307.05 mm], [186.51 mm, 294.44 mm], [192.06 mm, 282.73 mm], [196.5 mm, 272.43 mm], [197 mm, 247 mm]]) - repeat(circle(d: 10.2 mm), at: [[173.00 mm, 234.00 mm], [160.03 mm, 247.73 mm], [149.64 mm, 263.51 mm], [142.15 mm, 280.85 mm]]) }
+  sector_r = extrude(sector_plan, 10 mm)
+  sketch web_plan on yz(50 mm) { web = rect(26 mm, 40 mm, center: [157 mm, 314 mm]) }
+  web_r = extrude(web_plan, 14 mm)
+  sector_l = mirror(sector_r, across: yz)
+  web_l = mirror(web_r, across: yz)
+  // Guides for the lean guard bars
+  sketch guide_plan on yz(67.5 mm) { guide = slot(from: [207.18 mm, 301.98 mm], to: [186 mm, 294.7 mm], width: 17 mm) - circle(d: 10.4 mm, center: [207.18 mm, 301.98 mm]) }
+  guide_r = extrude(guide_plan, 4.5 mm)
+  guide_l = mirror(guide_r, across: yz)
+  frame hinge = place(origin: [0, 245 mm, 315 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge_l = place(origin: [0, 245 mm, 315 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame guard_r = place(origin: [54.5 mm, 207.18 mm, 301.98 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame guard_l = place(origin: [-54.5 mm, 207.18 mm, 301.98 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame foot = place(origin: [0, 175 mm, 235 mm], z: [0, 0, -1], x: [-1, 0, 0])
+  frame plate = place(origin: [0, 175 mm, 832 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame middle = place(origin: [0, 175 mm, 813 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cable = place(origin: [0, 175 mm, 765 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

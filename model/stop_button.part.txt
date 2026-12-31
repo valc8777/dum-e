@@ -1,0 +1,15 @@
+partdown 3
+part "Stop button" {
+  material "PETG"
+  color "#c8281e"
+  mass 60 g
+  bought
+  // rough: a common red mushroom stop button, not a chosen product
+  sketch stem_plan on xy { stem = circle(d: 28 mm) }
+  stem = extrude(stem_plan, 14 mm)
+  color stem.sides "#e0b93a"
+  sketch cap_plan on xy(14 mm) { cap = circle(d: 40 mm) }
+  cap = extrude(cap_plan, 14 mm)
+  soft = fillet(edges(cap.end, cap.sides), 6 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

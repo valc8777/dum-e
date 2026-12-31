@@ -1,0 +1,75 @@
+partdown 3
+part "Upper arm, wired, folds flatter" {
+  material "PETG"
+  color "#c4633f"
+  // The planned weight with motors and parts inside, not the weight of this solid
+  made by print
+  or made by layup, material "Fiberglass" (density: 1800 kg/m3)
+  param length = 550 mm in 350..650 mm "Shoulder to elbow"
+  mass 985 g + 795 g * length / 550 mm
+  // rough: a solid stand-in for a 2 inch aluminium tube inside a thin printed cover
+  sketch side_view on yz { outline = slot(from: [0, 0], to: [0, length], width: 112 mm, end_width: 82 mm) }
+  cover = extrude(side_view, 84 mm, both: true)
+  soft = fillet(edges(cover.start, cover.sides) + edges(cover.end, cover.sides), 14 mm)
+  // Neck bolted to the twist motor
+  sketch neck_plan on xy(-60 mm) { neck = circle(d: 80 mm) }
+  neck = extrude(neck_plan, 30 mm)
+  color neck "#c3c8cc"
+  // Faces of the elbow motor, meeting the forearm's two side plates
+  sketch face_plan on yz { face = circle(d: 76 mm, center: [0, length]) }
+  face = extrude(face_plan, 92 mm, both: true)
+  color face "#c3c8cc"
+  // Drum that turns inside the twist coil, and two slots that let the leads into the arm. Inside the arm they are clamped at both ends
+  sketch drum_plan on xy(-88 mm) { drum = circle(d: 63 mm) - circle(d: 59 mm) }
+  drum = extrude(drum_plan, 29 mm)
+  color drum "#c3c8cc"
+  // Strip that covers the leads down the back of the arm
+  let back = formula(z, is: 55.97 mm - (z - 1.9 mm) * 15 / 440)
+  sketch strip_plan_2 on yz { lid = polygon([[back(30 mm) - 3 mm, 30 mm], [back(30 mm) + 1.2 mm, 30 mm], [back(350 mm) + 1.2 mm, 350 mm], [back(350 mm) - 3 mm, 350 mm]]) }
+  lead_lid = extrude(strip_plan_2, 22 mm, both: true)
+  color lead_lid "#3a3f44"
+  // Fixed bridge from the back of the arm, round the forearm's plate, to the middle of the elbow. Its flat lid and drum hold the inner end of the elbow coil
+  // why: it stands on the side the forearm never reaches
+  sketch over_plan on xy(length - 52 mm) { over = polygon([[-11 mm, 36 mm], [-11 mm, 47 mm], [62 mm, 56 mm], [79.5 mm, 52 mm], [79.5 mm, 41 mm], [71.5 mm, 41 mm], [60 mm, 45 mm], [44 mm, 36 mm]]) }
+  over = extrude(over_plan, 18 mm, down: true)
+  color over "#3a3f44"
+  sketch arm_plan on yz(71.4 mm) { arm = slot(from: [0, length], to: [47 mm, length - 61 mm], width: 16 mm) }
+  arm = extrude(arm_plan, 8.1 mm)
+  color arm "#3a3f44"
+  sketch lid_plan on yz(70 mm) { lid = circle(d: 89 mm, center: [0, length]) }
+  lid = extrude(lid_plan, 1.5 mm)
+  color lid "#3a3f44"
+  sketch elbow_drum_plan on yz(52 mm) { elbow_drum = circle(d: 52 mm, center: [0, length]) - circle(d: 48 mm, center: [0, length]) }
+  elbow_drum = extrude(elbow_drum_plan, 18.5 mm)
+  color elbow_drum "#c3c8cc"
+  // Power-off lock, drawn open. Near-square teeth (5 degree flanks) hold themselves shut under load; ordinary gear teeth would push the pawl out
+  // Each pawl has its own 6 N spring, pull coil and "shut" switch, and any one of them holds the arm
+  // Two pawls half a tooth apart on the edge of the forearm's side plate (120 teeth)
+  sketch elbow_box_plan on yz(-65 mm) { elbow_box = polygon([[40.57 mm, length + (-27.72 mm)], [77.66 mm, length + (-42.70 mm)], [85.53 mm, length + (-23.23 mm)], [48.44 mm, length + (-8.25 mm)]]) + polygon([[48.62 mm, length + (-7.13 mm)], [88.52 mm, length + (-4.34 mm)], [87.05 mm, length + (16.61 mm)], [47.15 mm, length + (13.82 mm)]]) }
+  elbow_box = extrude(elbow_box_plan, 21 mm)
+  color elbow_box "#e08a1e"
+  sketch elbow_pawl_plan on yz(-60 mm) { elbow_pawl = polygon([[40.21 mm, length + (-23.80 mm)], [44.66 mm, length + (-25.60 mm)], [49.91 mm, length + (-12.61 mm)], [45.46 mm, length + (-10.82 mm)]]) + polygon([[46.58 mm, length + (-3.76 mm)], [51.36 mm, length + (-3.43 mm)], [50.39 mm, length + (10.54 mm)], [45.60 mm, length + (10.21 mm)]]) }
+  elbow_pawl = extrude(elbow_pawl_plan, 14 mm)
+  color elbow_pawl "#c3c8cc"
+  // Red hand lever: a cam lifts one pawl at a time and lets it drop before the next, so the joint can only creep
+  sketch elbow_lever_plan on yz(-60 mm) { elbow_lever = polygon([[84.02 mm, length + (-41.66 mm)], [90.93 mm, length + (-42.75 mm)], [99.69 mm, length + (12.56 mm)], [92.78 mm, length + (13.65 mm)]]) }
+  elbow_lever = extrude(elbow_lever_plan, 10 mm)
+  color elbow_lever "#c8201e"
+  // Ring of 108 teeth for the twist lock
+  sketch roll_ring_plan on xy(-60 mm) { roll_ring = circle(d: 92 mm) }
+  roll_ring = extrude(roll_ring_plan, 6 mm)
+  color roll_ring "#c3c8cc"
+  // Soft pad in the crook of the elbow. A pressure strip under it is wired to the stop circuit
+  sketch boot_plan on yz { boot = polygon([[-40 mm, length - 250 mm], [-49 mm, length - 250 mm], [-46 mm, length - 60 mm], [-38 mm, length - 60 mm]]) }
+  boot = extrude(boot_plan, 60 mm, both: true)
+  color boot "#22262a"
+  sketch strip_plan on yz { strip = polygon([[-48 mm, length - 240 mm], [-51 mm, length - 240 mm], [-48 mm, length - 70 mm], [-45 mm, length - 70 mm]]) }
+  strip = extrude(strip_plan, 14 mm, both: true)
+  color strip "#e0c01e"
+  sketch neck_slots_plan on xy(-20 mm) { neck_slots = repeat(rect(18 mm, 7 mm), at: [[0, 35.3 mm], [0, -35.3 mm]]) }
+  neck_slots = cut(neck_slots_plan, depth: 41 mm)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  // For arms with a twist joint: turns about its own length
+  frame roll = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame elbow = place(origin: [0, 0, length], z: [1, 0, 0], x: [0, 0, 1])
+}

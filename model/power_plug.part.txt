@@ -1,0 +1,24 @@
+partdown 3
+part "Wall plug with handle" {
+  material "PETG"
+  color "#1d1f22"
+  mass 180 g
+  made by print
+  // The charger's own two-prong plug, uncut, held in a chunky handle the hand can clamp
+  // rough: size and place only. Prongs are to normal US two-prong size; the rest is a guess
+  sketch blade_plan on xy(-17.5 mm) { blades = rect(1.5 mm, 6.3 mm, center: [-6.35 mm, 0]) + rect(1.5 mm, 6.3 mm, center: [6.35 mm, 0]) }
+  blades = extrude(blade_plan, 18 mm)
+  color blades "#c9b27a"
+  sketch plug_plan on xy { plug = rect(36 mm, 26 mm, corner: 6 mm) }
+  plug = extrude(plug_plan, 30 mm)
+  sketch handle_plan on xy(30 mm) { handle = rect(42 mm, 34 mm, corner: 5 mm) }
+  handle = extrude(handle_plan, 70 mm)
+  color handle "#e08a1e"
+  sketch flange_plan on xy(96 mm) { flange = rect(50 mm, 40 mm, corner: 6 mm) }
+  flange = extrude(flange_plan, 6 mm)
+  color flange "#e08a1e"
+  cord = tube(along: spline([[0, -12 mm, 22 mm], [0, -24 mm, 24 mm], [0, -40 mm, 16 mm], [0, -47 mm, -4 mm], [0, -48 mm, -16 mm]]), d: 7 mm)
+  color cord "#1d1f22"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [0, 0, 280 mm], z: [1, 0, 0], x: [0, 0, -1])
+}

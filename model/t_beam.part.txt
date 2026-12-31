@@ -1,0 +1,113 @@
+partdown 3
+part "Shoulder beam" {
+  material "6061-T6"
+  color "#9a9fa4"
+  // The planned weight as a hollow housing with both swing motors in it (0.66 kg each), not the weight of this solid
+  mass 5920 g
+  made by machine
+  or made by cut then weld
+  // Sits on top of the lift and carries both shoulders just behind it, so the arms can lie down beside the lift
+  // rough: size and place only; the bearings are not chosen
+  sketch plate_plan on xy { plate = rect(130 mm, 120 mm, corner: 12 mm) - rect(140 mm, 60 mm, center: [0, 60 mm]) }
+  plate = extrude(plate_plan, 10 mm)
+  sketch web_plan on xy(0 mm) { web = rect(112 mm, 26 mm, center: [0, 41 mm]) }
+  web = extrude(web_plan, 48 mm)
+  // Housing for the two swing motors, 76 mm across and 62.5 mm long each (Damiao DM-J6248P), back to back
+  sketch box_plan on yz(-64 mm) { box = circle(d: 92 mm, center: [85 mm, 35 mm]) }
+  box = extrude(box_plan, 128 mm)
+  // Bearing ring that each arm bolts to: it carries the arm, the motor only turns it. The flat cable coils round it, inside the rim
+  sketch rim_plan on yz(54 mm) { rim = circle(d: 124 mm, center: [85 mm, 35 mm]) }
+  rim_r = extrude(rim_plan, 12 mm)
+  color rim_r "#3a3f44"
+  rim_l = mirror(rim_r, across: yz)
+  color rim_l "#3a3f44"
+  sketch bearing_plan on yz(66 mm) { bearing = circle(d: 108 mm, center: [85 mm, 35 mm]) }
+  bearing_r = extrude(bearing_plan, 6 mm)
+  color bearing_r "#c3c8cc"
+  bearing_l = mirror(bearing_r, across: yz)
+  color bearing_l "#c3c8cc"
+  // Junction box in front of the housing: one plug per arm
+  sketch junction_plan on xy(48 mm) { junction = rect(64 mm, 44 mm, center: [0, 28 mm], corner: 6 mm) }
+  junction = extrude(junction_plan, 24 mm)
+  color junction "#3a3f44"
+  // Covered channel each side from the junction box to the swing motor housing
+  sketch feed_plan on xy(50 mm) { feed = rect(36 mm, 12 mm, center: [47 mm, 44 mm], corner: 2 mm) }
+  feed_r = extrude(feed_plan, 12 mm)
+  color feed_r "#3a3f44"
+  feed_l = mirror(feed_r, across: yz)
+  color feed_l "#3a3f44"
+  // Room for the swing coil: the arm's leads lie side by side in a flat band, about 2 turns, wound between a fixed drum here and the wall in the arm's turntable
+  // why: 205 degrees of swing only tightens or loosens the coil, so no lead is pulled or kinked. The old 12 mm rim had no room for 11 leads. It starts at 64, where the swing motor ends
+  sketch coil_room_plan on yz(72 mm) { coil_room = circle(d: 94 mm, center: [85 mm, 35 mm]) - circle(d: 44 mm, center: [85 mm, 35 mm]) }
+  coil_room = cut(coil_room_plan, depth: 8 mm)
+  sketch coil_drum_plan on yz(64 mm) { coil_drum = circle(d: 56 mm, center: [85 mm, 35 mm]) - circle(d: 52 mm, center: [85 mm, 35 mm]) }
+  coil_drum = extrude(coil_drum_plan, 36 mm)
+  color coil_drum "#c3c8cc"
+  coil_room_l = mirror(coil_room + coil_drum, across: yz)
+  // Hole on the waist's own axis for the wire bundle, and the clamp that holds its upper end under the junction box
+  sketch waist_hole_plan on xy(10 mm) { waist_hole = circle(d: 68 mm) }
+  waist_hole = cut(waist_hole_plan, depth: 11 mm)
+  sketch waist_clamp_plan on xy(38 mm) { waist_clamp = circle(d: 32 mm, center: [0, 3 mm]) + rect(26 mm, 20 mm, center: [0, 20 mm]) - circle(d: 23 mm, center: [0, 3 mm]) }
+  waist_clamp = extrude(waist_clamp_plan, 10 mm)
+  color waist_clamp "#e08a1e"
+  // Clamp for the head's five thin leads, behind the junction box. They leave it slanting up and back, 60 degrees above level, and pass over the housing
+  // The free loop from here to the mast's yoke is 6.4 inches long (163 mm), beside the hinge. The clamp on the other side is empty and only matches it
+  sketch head_clamp_plan on yz(29 mm) { head_clamp = polygon([[45.67 mm, 72.5 mm], [54.33 mm, 67.5 mm], [49.33 mm, 58.84 mm], [40.67 mm, 63.84 mm]]) }
+  head_clamp = extrude(head_clamp_plan, 16 mm)
+  color head_clamp "#e08a1e"
+  other_head_clamp = mirror(head_clamp, across: yz)
+  color other_head_clamp "#e08a1e"
+  // Fixed side guards at the mast's hinge: they keep the loop, and fingers, out of the gap between the yoke and the housing, and the loop off the swing gears
+  sketch guard_plan on yz(45 mm) { guard = polygon([[118 mm, 0], [118 mm, 62 mm], [128 mm, 72 mm], [172 mm, 72 mm], [184 mm, 60 mm], [184 mm, 0]]) }
+  side_guard = extrude(guard_plan, 1.5 mm)
+  color side_guard "#3a3f44"
+  other_guard = mirror(side_guard, across: yz)
+  color other_guard "#3a3f44"
+  // Hinge and small motor of the camera mast, behind the housing
+  sketch ear_plan on yz(19 mm) { ear = slot(from: [118 mm, 35 mm], to: [147 mm, 35 mm], width: 26 mm) }
+  ear = extrude(ear_plan, 9 mm)
+  other_ear = mirror(ear, across: yz)
+  sketch motor_plan on yz(-50 mm) { motor = circle(d: 26 mm, center: [147 mm, 35 mm]) }
+  motor = extrude(motor_plan, 22 mm)
+  color motor "#3a3f44"
+  // Power-off lock, drawn open. Near-square teeth (5 degree flanks) hold themselves shut under load; ordinary gear teeth would push the pawl out
+  // Each pawl has its own 6 N spring, pull coil and "shut" switch, and any one of them holds the arm
+  // Three pawls a third of a tooth apart on the arm's own disc (86 teeth), so a broken gear tooth cannot drop the arm
+  sketch swing_box_plan on yz(62 mm) { swing_box = polygon([[97.36 mm, -29.67 mm], [113.10 mm, -72.90 mm], [132.83 mm, -65.71 mm], [117.10 mm, -22.49 mm]]) + polygon([[71.11 mm, -29.36 mm], [68.71 mm, -75.30 mm], [89.68 mm, -76.40 mm], [92.08 mm, -30.46 mm]]) + polygon([[47.07 mm, -18.82 mm], [26.90 mm, -60.16 mm], [45.78 mm, -69.37 mm], [65.94 mm, -28.02 mm]]) }
+  swing_box = extrude(swing_box_plan, 18 mm)
+  color swing_box "#e08a1e"
+  sketch swing_pawl_plan on yz(72 mm) { swing_pawl = polygon([[100.04 mm, -26.78 mm], [101.68 mm, -31.29 mm], [114.84 mm, -26.50 mm], [113.19 mm, -21.99 mm]]) + polygon([[74.70 mm, -27.75 mm], [74.45 mm, -32.54 mm], [88.43 mm, -33.27 mm], [88.68 mm, -28.48 mm]]) + polygon([[51.00 mm, -18.74 mm], [48.90 mm, -23.05 mm], [61.48 mm, -29.19 mm], [63.59 mm, -24.87 mm]]) }
+  swing_pawl = extrude(swing_pawl_plan, 8 mm)
+  color swing_pawl "#c3c8cc"
+  // Red hand lever: a cam lifts one pawl at a time and lets it drop before the next, so the joint can only creep
+  sketch swing_lever_plan on yz(62 mm) { swing_lever = polygon([[46.21 mm, -74.62 mm], [45.84 mm, -81.61 mm], [111.75 mm, -85.06 mm], [112.12 mm, -78.07 mm]]) }
+  swing_lever = extrude(swing_lever_plan, 10 mm)
+  color swing_lever "#c8201e"
+  swing_box_l = mirror(swing_box, across: yz)
+  color swing_box_l "#e08a1e"
+  swing_pawl_l = mirror(swing_pawl, across: yz)
+  color swing_pawl_l "#c3c8cc"
+  swing_lever_l = mirror(swing_lever, across: yz)
+  color swing_lever_l "#c8201e"
+  // Second swing motor for each arm (DM-J6248P, 76 x 62.5 mm), tied to the arm by a pair of equal gears
+  // why: two motors share every lift, so no spring is needed that could push the arm up or throw it
+  // rough: gears drawn as plain discs at their pitch size
+  sketch gear_plan on yz(80.5 mm) { gear = circle(d: 126.5 mm, center: [175 mm, -55 mm]) }
+  gear_r = extrude(gear_plan, 9.5 mm)
+  color gear_r "#c3c8cc"
+  gear_l = mirror(gear_r, across: yz)
+  color gear_l "#c3c8cc"
+  sketch twin_plan on yz(17.5 mm) { twin = circle(d: 76 mm, center: [175 mm, -55 mm]) }
+  twin_r = extrude(twin_plan, 63 mm)
+  color twin_r "#3a3f44"
+  twin_l = mirror(twin_r, across: yz)
+  color twin_l "#3a3f44"
+  sketch tie_plan on yz(47 mm) { tie = slot(from: [108 mm, 8 mm], to: [175 mm, -55 mm], width: 40 mm, end_width: 88 mm) }
+  tie_r = extrude(tie_plan, 8 mm)
+  tie_l = mirror(tie_r, across: yz)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_r = place(origin: [72 mm, 85 mm, 35 mm], z: [1, 0, 0], x: [0, 0, -1])
+  frame seat_l = place(origin: [-72 mm, 85 mm, 35 mm], z: [-1, 0, 0], x: [0, 0, -1])
+  frame mast_hinge = place(origin: [0, 147 mm, 35 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

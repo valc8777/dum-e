@@ -1,0 +1,40 @@
+partdown 3
+part "Hinge bearings and lock" {
+  material "6061-T6"
+  color "#9a9fa4"
+  mass 700 g
+  // Two bearing blocks on the hinge plates, and the two pins that lock the lift upright or leaning
+  // rough: place and size only, no chosen products
+  // why: open-topped saddles, so the whole lift drops in from above and a cap with two hand knobs holds it. No tools to take it off
+  sketch blocks on yz(58 mm) { block = rect(50 mm, 18 mm, center: [245 mm, 306 mm], corner: 3 mm) - circle(d: 16.6 mm, center: [245 mm, 315 mm]) }
+  block = extrude(blocks, 16.5 mm)
+  other = mirror(block, across: yz)
+  sketch caps on yz(58 mm) { cap = rect(50 mm, 16.5 mm, center: [245 mm, 323.65 mm], corner: 3 mm) - circle(d: 16.6 mm, center: [245 mm, 315 mm]) }
+  cap = extrude(caps, 16.5 mm)
+  color cap "#e08a1e"
+  other_cap = mirror(cap, across: yz)
+  color other_cap "#e08a1e"
+  sketch knob_plan on xy(331.9 mm) { k = repeat(circle(d: 13 mm), at: [[66.2 mm, 228 mm], [66.2 mm, 262 mm], [-66.2 mm, 228 mm], [-66.2 mm, 262 mm]]) }
+  knobs = extrude(knob_plan, 9 mm)
+  color knobs "#3a3f44"
+  // Housings of the two lock pins, one each side, in step: a spring pushes each pin through the frame plate into the lift's sector, a coil pulls it out
+  sketch cans_plan on yz(79.75 mm) { can = circle(d: 22 mm, center: [173 mm, 234 mm]) - circle(d: 10.6 mm, center: [173 mm, 234 mm]) }
+  can_r = extrude(cans_plan, 20 mm)
+  color can_r "#e08a1e"
+  can_l = mirror(can_r, across: yz)
+  color can_l "#e08a1e"
+  // Wire clamp below the fold hinge, one each side, on the inner face of the hinge plate, and the duct that brings the leads up to it
+  // why: it stands behind everything that swings past as the lift folds (lock sector, lean guard rail) and just in front of the storage box
+  sketch wire_clamp_plan on xy(278 mm) { wire_clamp = rect(24.8 mm, 7.5 mm, center: [62.4 mm, 343.75 mm], corner: 1.5 mm) }
+  wire_clamp = extrude(wire_clamp_plan, 9 mm)
+  color wire_clamp "#e08a1e"
+  sketch wire_duct_plan on xy(200 mm) { wire_duct = rect(24.8 mm, 7.5 mm, center: [62.4 mm, 343.75 mm], corner: 1 mm) }
+  wire_duct = extrude(wire_duct_plan, 78.5 mm)
+  color wire_duct "#3a3f44"
+  other_clamp = mirror(wire_clamp, across: yz)
+  color other_clamp "#e08a1e"
+  other_duct = mirror(wire_duct, across: yz)
+  color other_duct "#3a3f44"
+  frame hinge = place(origin: [0, 245 mm, 315 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

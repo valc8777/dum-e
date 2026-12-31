@@ -1,0 +1,11 @@
+partdown 3
+part "Soft edge switch" {
+  material "TPU 95A"
+  color "#3a3f44"
+  mass 110 g
+  bought
+  // Pressing it anywhere stops the fold and backs it up. On the front of the lift post, the first thing to come down on the tray
+  sketch strip_plan on yz(-32 mm) { strip = rect(8 mm, 235 mm, center: [-99.9 mm, 322.5 mm], corner: 3 mm) }
+  strip = extrude(strip_plan, 64 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

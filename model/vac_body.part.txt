@@ -1,0 +1,30 @@
+partdown 3
+part "Stick vacuum in its clamp" {
+  material "PETG"
+  color "#d9d6cc"
+  mass 2350 g
+  bought
+  // Plain stand-in: Samsung VS28C9762UK is 9.8 x 44.9 x 8.9 in and 6.3 lb. The shape inside that size is a guess, and so is the clamp
+  // rough: size and place only; weight is a guess
+  // Funnel for the wrist's cone, the neck a rack fork holds, and the two lock-pin holes: same as the clamp hand
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [21 mm, 92 mm], [30 mm, 92 mm], [30 mm, 95 mm], [25 mm, 95 mm], [25 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  sketch saddle_plan on xy(103 mm) { saddle = rect(70 mm, 90 mm, corner: 10 mm) }
+  saddle = extrude(saddle_plan, 16 mm)
+  color saddle "#e08a1e"
+  sketch motor_plan on xy(118 mm) { motor = circle(d: 104 mm) }
+  motor = extrude(motor_plan, 190 mm)
+  color motor "#3a3f44"
+  sketch bin_plan on xy(306 mm) { bin = circle(d: 96 mm) }
+  bin = extrude(bin_plan, 150 mm)
+  color bin "#8d9aa3"
+  sketch wand_plan on xy(455 mm) { wand = circle(d: 38 mm) }
+  wand = extrude(wand_plan, 760 mm)
+  color wand "#6f757a"
+  frame joint_x = place(origin: [0, 0, 1221 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame joint_y = place(origin: [0, 0, 1221 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

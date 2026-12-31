@@ -1,0 +1,14 @@
+partdown 3
+part "Lean guard bar" {
+  material "4140 steel"
+  color "#c8102e"
+  mass 50 g
+  made by turn
+  // why: a mechanical interlock. The bar must sit in one of two places. In the rail's straight track: the lift can only move its first 60 mm.
+  // In the frame plate's short slot: the lift is free, but the lean stops at 10 degrees. Past 10 degrees the plate blocks the bar, so the rail cannot rise
+  sketch head_plan on xy { head = rect(14 mm, 5 mm, corner: 1 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch bar_plan on xy(3 mm) { bar = circle(d: 10 mm) }
+  bar = extrude(bar_plan, 16 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

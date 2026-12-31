@@ -1,0 +1,41 @@
+partdown 3
+part "Forearm end, turns" {
+  material "PETG"
+  color "#c4633f"
+  // The planned weight with the nod motor and worm gear inside, not the weight of this solid
+  mass 550 g
+  made by print
+  // Hollow aluminum shaft in the forearm's two bearings, with the twist wheel on its tail. All the wires run down its middle
+  sketch shaft_plan on xy(-86 mm) { shaft = circle(d: 29.8 mm) - circle(d: 24 mm) }
+  shaft = extrude(shaft_plan, 90 mm)
+  color shaft "#c3c8cc"
+  // Twist wheel: 40 teeth, module 1, bronze (KHK AG1-40R1), bored out to fit the shaft
+  sketch twist_wheel_plan on xy(-83 mm) { twist_wheel = circle(d: 40 mm) - circle(d: 27 mm) }
+  twist_wheel = extrude(twist_wheel_plan, 10 mm)
+  color twist_wheel "#c9a24a"
+  // Soft ring that wipes the end of the forearm's tube
+  sketch wiper_plan on xy(-1.6 mm) { wiper = circle(d: 50 mm) - circle(d: 28 mm) }
+  wiper = extrude(wiper_plan, 3.6 mm)
+  color wiper "#1d1f22"
+  // Two aluminum plates inside a thin shell. The nod motor leans 20 degrees, so it stays close to the forearm's own line
+  let hull = formula(t, is: offset(polygon([[25 mm, 2 mm], [25 mm, 58 mm], [29 mm, 80 mm], [29 mm, 99 mm], [18 mm, 113 mm], [-12 mm, 119 mm], [-36 mm, 111 mm], [-48 mm, 100 mm], [-49 mm, 40 mm], [-31 mm, 2 mm]], corner: 6 mm), -t))
+  sketch neck_plan on yz { neck = hull(0 mm) & rect(120 mm, 54 mm, center: [0, 29 mm]) }
+  neck = extrude(neck_plan, 50 mm, both: true)
+  sketch tip_plan on yz { tip = hull(0 mm) }
+  tip = extrude(tip_plan, 36 mm, both: true)
+  sketch groove_plan on xy(18 mm) { groove = rect(80 mm, 110 mm, center: [0, -5 mm]) - rect(46 mm, 56 mm, center: [0, -6.5 mm], corner: 6 mm) }
+  groove = cut(groove_plan, depth: 8 mm)
+  // Nod motor (the same Damiao DM-J3507), worm and 50-tooth wheel (KHK AG1-50R1): shown on the shell as plain discs
+  sketch hub_plan on yz { hub = circle(d: 30 mm, center: [0, 90 mm]) }
+  hub = extrude(hub_plan, 39 mm, both: true)
+  color hub "#c3c8cc"
+  // Clamp below the wrist joint, and a smooth strap that keeps the leads close to the joint's axis and off anything they could snag on
+  sketch clamp_plan on yz(24 mm) { clamp = rect(16 mm, 12 mm, center: [4 mm, 42 mm], corner: 2 mm) }
+  clamp = extrude(clamp_plan, 12.5 mm)
+  color clamp "#3a3f44"
+  sketch strap_plan on yz(36.5 mm) { strap = slot(from: [4 mm, 42 mm], to: [0, 92 mm], width: 16 mm) }
+  strap = extrude(strap_plan, 1.5 mm)
+  color strap "#3a3f44"
+  frame twist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [0, 0, 90 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Bumper" {
+  material "TPU 95A"
+  color "#5b6064"
+  mass 600 g
+  made by print
+  or made by cut, material "Rubber" (density: 1100 kg/m3)
+  // Soft strip with a switch behind it: stops the wheels when it touches something
+  sketch strip_plan on xy(62 mm) {
+    outer = polygon([[-301 mm, -386 mm], [301 mm, -386 mm], [301 mm, 325 mm], [-301 mm, 325 mm]], corner: [154 mm, 154 mm, 80 mm, 80 mm])
+    inner = polygon([[-286 mm, -371 mm], [286 mm, -371 mm], [286 mm, 325 mm], [-286 mm, 325 mm]], corner: [139 mm, 139 mm, 80 mm, 80 mm])
+    strip = (outer - inner) & rect(700 mm, 550 mm, center: [0, -125 mm])
+  }
+  strip = extrude(strip_plan, 50 mm)
+  // Three sensors that look down for a stair edge ahead
+  sketch eye_plan on xy(59 mm) { eyes = repeat(circle(d: 12 mm), at: [[0, -378.5 mm], [-252 mm, -337 mm], [252 mm, -337 mm]]) }
+  eyes = extrude(eye_plan, 5 mm)
+  color eyes.start "#22262a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Slip ring, forearm" {
+  material "6061-T6"
+  color "#d9b65a"
+  // Guess from its size; the maker's sheet gives no weight
+  mass 50 g
+  bought
+  // Rotating connector (sizes from the sheet for Moflon MUSB1222-S08: 2 USB channels and 8 wires). It sits in the hollow twist shaft, so the hand can turn without end and no wire twists
+  // The body slides into the shaft's tail and turns with the hand
+  sketch body_plan on xy(-87 mm) { body = circle(d: 22 mm) }
+  body = extrude(body_plan, 25.6 mm)
+  // Flange, screwed to the shaft's tail
+  sketch flange_plan on xy(-94.4 mm) { flange = circle(d: 44 mm) }
+  flange = extrude(flange_plan, 7.4 mm)
+  // The end that stays still, toward the elbow
+  sketch stub_plan on xy(-103.4 mm) { stub = circle(d: 7.8 mm) }
+  stub = extrude(stub_plan, 9 mm)
+  frame twist = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

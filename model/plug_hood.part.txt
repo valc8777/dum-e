@@ -1,0 +1,15 @@
+partdown 3
+part "Plug hood" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 90 g
+  made by print
+  // One each side, mirrored, tipping up at the back edge. The right one covers the wall plug; under the left one is the way in to the fold motor
+  // Open at the back, where the hinge cover closes it off, so it can tip up without catching the plug
+  sketch out_plan on xy(228 mm) { out = rect(55 mm, 81 mm, center: [108.5 mm, 81 mm], corner: 4 mm) }
+  shell_solid = extrude(out_plan, 104 mm)
+  sketch in_plan on xy(330.5 mm) { inside = rect(52.5 mm, 84 mm, center: [108.25 mm, 84 mm], corner: 3 mm) }
+  hollow = cut(in_plan, depth: 110 mm)
+  frame hinge = place(origin: [0, 121.5 mm, 332 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

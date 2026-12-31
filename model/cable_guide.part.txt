@@ -1,0 +1,31 @@
+partdown 3
+part "Cable chain guide" {
+  material "5052-H32"
+  color "#1d1f22"
+  mass 170 g
+  made by bend
+  // Three-sided channel behind the lift post. The chain's fixed length lies in it, so the loop cannot sway or catch the mast
+  sketch side_plan on xy(356 mm) { sides = rect(1 mm, 73.9 mm, center: [20.7 mm, 237.75 mm]) + rect(1 mm, 73.9 mm, center: [-20.7 mm, 237.75 mm]) + rect(42.4 mm, 1 mm, center: [0, 275.2 mm]) }
+  channel = extrude(side_plan, 320 mm)
+  // Two covered channels carry the leads up beside the guide to the chain's fixed end, half way up its travel. Inside the cap the two bundles cross to the far half of the chain, so that no lead turns tighter than about 16 mm
+  // why: the loop hangs down, so its fixed end must sit above the highest place the loop reaches; without these the leads had no way up there
+  sketch riser_plan on xy(346 mm) { riser = rect(12 mm, 22 mm, center: [27.2 mm, 261 mm], corner: 1 mm) }
+  riser = extrude(riser_plan, 368 mm)
+  sketch end_plan on xy(713 mm) { end = rect(66.4 mm, 42.3 mm, center: [0, 252.15 mm], corner: 6 mm) }
+  end_cap = extrude(end_plan, 37 mm)
+  // Clamp above the fold hinge, one each side, and a cover over the turn from it into the channel
+  // The leads come in through its back, slanting 30 degrees down and forward. The free loop to the clamp on the frame is 8.3 inches long (210 mm)
+  // why: a lead that enters level has to double back when the lift is upright, and bends too tightly
+  sketch turn_plan on yz(33 mm) { turn_cover = polygon([[246 mm, 378 mm], [246 mm, 360 mm], [249 mm, 353.5 mm], [255 mm, 350.4 mm], [262 mm, 348.6 mm], [268 mm, 348.6 mm], [268 mm, 378 mm]]) }
+  turn_cover = extrude(turn_plan, 41 mm)
+  sketch turn_top_plan on yz(33 mm) { turn_top = rect(22 mm, 20 mm, center: [257 mm, 387 mm]) }
+  turn_top = extrude(turn_top_plan, 22 mm)
+  sketch fold_clamp_plan on xz(-264 mm) { fold_clamp = rect(26 mm, 14 mm, center: [61 mm, 355 mm]) }
+  fold_clamp = extrude(fold_clamp_plan, 6 mm, down: true)
+  color fold_clamp "#e08a1e"
+  other_riser = mirror(riser, across: yz)
+  other_cover = mirror(turn_cover + turn_top, across: yz)
+  other_clamp = mirror(fold_clamp, across: yz)
+  color other_clamp "#e08a1e"
+  frame hinge = place(origin: [0, 245 mm, 315 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

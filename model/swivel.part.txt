@@ -1,0 +1,22 @@
+partdown 3
+part "Swivel wheel" {
+  material "6061-T6"
+  color "#7d8184"
+  mass 1400 g
+  made by machine
+  // why: a small, narrow wheel sinks into dense carpet and catches on rug edges
+  // why: the steel swivel wheel first chosen is rated for 1,000 lb and weighs 6 lb. This keeps the same 5 x 2 in polyurethane tread and swing, on a light plastic
+  // core (2 lb, 750 lb rating), in an aluminum fork that turns in two bearings. rough: fork and bearings not designed in detail
+  param d = 127 mm in 90..127 mm "Wheel diameter"
+  sketch disc_plan on yz(-25.4 mm) { disc = circle(d: d, center: [41.3 mm, d / 2 - 165.1 mm]) }
+  disc = extrude(disc_plan, 50.8 mm)
+  soft = fillet(edges(disc.end, disc.sides) + edges(disc.start, disc.sides), 7 mm)
+  sketch fork_plan on yz(28 mm) { fork = polygon([[-28 mm, -6 mm], [28 mm, -6 mm], [48 mm, -112 mm], [22 mm, -112 mm]], corner: 6 mm) }
+  fork = extrude(fork_plan, 4 mm)
+  other_fork = mirror(fork, across: yz)
+  sketch axle_plan on yz(-32 mm) { axle = circle(d: 10 mm, center: [41.3 mm, d / 2 - 165.1 mm]) }
+  axle = extrude(axle_plan, 64 mm)
+  sketch plate_plan on xy(-6 mm) { plate = rect(102 mm, 114 mm, corner: 4 mm) - repeat(circle(d: 22 mm), at: [[-33 mm, 0], [33 mm, 0]]) }
+  plate = extrude(plate_plan, 6 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

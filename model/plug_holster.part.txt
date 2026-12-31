@@ -1,0 +1,17 @@
+partdown 3
+part "Plug holster" {
+  material "PETG"
+  color "#3a3f44"
+  mass 90 g
+  made by print
+  // Covers the prongs while DUM-E drives. A switch in the bottom tells it the plug is home; it must not drive otherwise
+  sketch block_plan on xy { block = rect(50 mm, 44 mm, corner: 6 mm) }
+  block = extrude(block_plan, 38 mm)
+  sketch pocket_plan on xy(39 mm) { pocket = rect(37 mm, 27 mm, corner: 6 mm) + rect(9 mm, 22 mm, center: [0, -20 mm]) }
+  pocket = cut(pocket_plan, depth: 35 mm)
+  // Where the cord comes up through the deck
+  sketch collar_plan on xy { collar = circle(d: 22 mm, center: [0, -48 mm]) - circle(d: 9 mm, center: [0, -48 mm]) }
+  collar = extrude(collar_plan, 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 24 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

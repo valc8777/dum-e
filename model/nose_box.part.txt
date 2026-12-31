@@ -1,0 +1,18 @@
+partdown 3
+part "Nose box" {
+  material "PETG"
+  color "#22262a"
+  made by print
+  // Dark lining of the nose slot; hangs from the front rail and holds the distance scanner
+  sketch shell_plan on xy(110 mm) { shape = polygon([[-33 mm, -307 mm], [-33 mm, -338 mm], [-143 mm, -361 mm], [-143 mm, -366 mm], [143 mm, -366 mm], [143 mm, -361 mm], [33 mm, -338 mm], [33 mm, -307 mm]]) }
+  block = extrude(shell_plan, 53 mm)
+  sketch room_plan on xy(160 mm) { room = polygon([[-30 mm, -310 mm], [-30 mm, -341 mm], [-140 mm, -364 mm], [-140 mm, -400 mm], [140 mm, -400 mm], [140 mm, -364 mm], [30 mm, -341 mm], [30 mm, -310 mm]]) }
+  room = cut(room_plan, depth: 46 mm)
+  sketch lug_plan on xy(163 mm) { lug = rect(50 mm, 20 mm, center: [0, -320 mm]) }
+  lug = extrude(lug_plan, 7 mm)
+  // Two low sensors that look ahead and down for shoes, cords and toys, under what the scanner sees
+  sketch low_plan on xz(360 mm) { eyes = repeat(rect(18 mm, 13 mm), at: [[-120 mm, 138 mm], [120 mm, 138 mm]]) }
+  low_eyes = extrude(low_plan, 3 mm)
+  color low_eyes "#4f6d8a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

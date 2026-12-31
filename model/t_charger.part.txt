@@ -1,0 +1,15 @@
+partdown 3
+part "Bought charger and cord bin" {
+  material "PETG"
+  color "#4f7a5a"
+  mass 1200 g
+  bought
+  // why: the charger sits above the cord bin in a closed, gasketed box, so splashes from the floor cannot reach it. It must not charge from the wall plug during wet work
+  // rough: space for a small 42 V, 4 A charger (6.7 x 3.4 x 2 in); its size is not checked and a bin that takes about 6 ft of its own cord; no model chosen
+  sketch box_plan on xy(114 mm) { box = rect(86 mm, 163 mm, center: [0 mm, -208.5 mm], corner: 4 mm) }
+  box = extrude(box_plan, 50 mm)
+  sketch bin_plan on xy(62 mm) { bin = rect(94 mm, 120 mm, center: [0 mm, -230 mm], corner: 6 mm) }
+  bin = extrude(bin_plan, 50 mm)
+  color bin "#3a3f44"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

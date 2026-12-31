@@ -1,0 +1,23 @@
+partdown 3
+part "Big drive wheel" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#9a9ea1"
+  mass 450 g
+  bought
+  param d = 150 mm in 125..150 mm "Wheel diameter"
+  // why: 2 in wide so it rides on dense carpet instead of cutting in
+  // rough: a grey, non-marking air tire, 150 x 50 mm; no product with a confirmed page yet; the motor sits inside the base
+  sketch disc_plan on xy(2 mm) { disc = circle(d: d) }
+  disc = extrude(disc_plan, 50 mm)
+  soft = fillet(edges(disc.end, disc.sides) + edges(disc.start, disc.sides), 9 mm)
+  sketch face_plan on xy(52 mm) { dish = circle(d: 100 mm) - circle(d: 26 mm) }
+  dish = cut(face_plan, depth: 8 mm)
+  sketch bore_plan on xy(52 mm) { bore = circle(d: 12.4 mm) }
+  bore = cut(bore_plan, depth: 55 mm)
+  color dish.floor "#c4633f"
+  // Disc against the hub that keeps hair off the axle
+  sketch hair_plan on xy(0.3 mm) { hair = circle(d: 60 mm) - circle(d: 12.4 mm) }
+  hair_disc = extrude(hair_plan, 1.7 mm)
+  color hair_disc "#3a3f44"
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

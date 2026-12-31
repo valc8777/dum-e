@@ -1,0 +1,19 @@
+partdown 3
+part "Five-finger hand, swappable, other side" {
+  material "PETG"
+  color "#d8d3c8"
+  mass 500 g
+  made by print
+  // rough: a stand-in with the outline of a human-size hand, for a later delicate hand; not the maker's shape
+  // Funnel for the wrist's cone, and a neck that the rack's fork holds
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [33 mm, 70.5 mm], [33 mm, 78 mm], [23 mm, 78 mm], [23 mm, 92 mm], [33 mm, 92 mm], [33 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch palm_plan on xz { palm = rect(84 mm, 92 mm, center: [0, 146 mm], corner: 16 mm) }
+  palm = extrude(palm_plan, 30 mm, both: true)
+  sketch finger_plan on xz {
+    fingers = stroke([[-32 mm, 184 mm], [-36 mm, 250 mm]], width: 16 mm) + stroke([[-11 mm, 184 mm], [-12 mm, 268 mm]], width: 16 mm) + stroke([[11 mm, 184 mm], [12 mm, 262 mm]], width: 16 mm) + stroke([[32 mm, 184 mm], [36 mm, 240 mm]], width: 16 mm) + stroke([[-36 mm, 126 mm], [-66 mm, 160 mm], [-70 mm, 196 mm]], width: 18 mm)
+  }
+  fingers = extrude(finger_plan, 18 mm, both: true)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

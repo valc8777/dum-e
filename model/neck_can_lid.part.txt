@@ -1,0 +1,22 @@
+partdown 3
+part "Neck wire can, turning lid" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 35 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // The turning half: bolts to the motor's round output and carries the head. The wires' inner end is clamped to this drum
+  sketch drum_plan on xy { drum = circle(d: 52 mm) }
+  drum = extrude(drum_plan, 14 mm)
+  // Lid over the coil, with a 0.5 mm gap above the still tray
+  sketch lid_plan on xy(12.5 mm) { lid = circle(d: 94 mm) }
+  lid = extrude(lid_plan, 1.5 mm)
+  // Hollow drum: lighter, and gives room for the screws
+  sketch hollow_plan on xy(14 mm) { hollow = circle(d: 44 mm) }
+  hollow = cut(hollow_plan, depth: 10 mm)
+  // Wires leave the coil here, through a doorway in the drum's edge, and go up through the clamp on the neck
+  sketch way_plan on xy(14 mm) { way = circle(d: 9 mm, center: [0, -28 mm]) }
+  way = cut(way_plan, depth: 14 mm)
+  frame turn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, 14 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

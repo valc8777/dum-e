@@ -1,0 +1,38 @@
+partdown 3
+part "Wrist with hand changer" {
+  material "6061-T6"
+  color "#9a9fa4"
+  mass 230 g
+  made by machine
+  // Stays on the arm. The cone drops into a funnel on any hand; two sprung pins lock it
+  // rough: size and place only; the pin motor and contacts are not designed
+  // Narrow fork: the nod wheel's shaft drives both sides, so the joint is held at both ends
+  sketch cheek_plan on yz(20 mm) { cheek = slot(from: [0, 0], to: [0, 58 mm], width: 44 mm, end_width: 40 mm) & rect(60 mm, 92 mm, center: [0, 20 mm]) - rect(28 mm, 28 mm, center: [0, 40 mm], corner: 6 mm) }
+  cheek = extrude(cheek_plan, 4 mm)
+  other_cheek = mirror(cheek, across: yz)
+  sketch bridge_plan on xy(62 mm) { bridge = rect(102 mm, 40 mm, corner: 8 mm) - repeat(rect(9 mm, 28 mm, corner: 3 mm), at: [[31 mm, 0], [-31 mm, 0]]) }
+  bridge = extrude(bridge_plan, 8 mm)
+  // Thinned from below to save weight
+  sketch thin_plan on xy(65 mm) { thin = rect(36 mm, 30 mm, corner: 4 mm) + repeat(rect(10 mm, 28 mm, corner: 3 mm), at: [[43.5 mm, 0], [-43.5 mm, 0]]) }
+  thin = cut(thin_plan, depth: 8 mm)
+  sketch cone_half on xz { half = polygon([[7 mm, 69 mm], [17 mm, 69 mm], [17 mm, 74 mm], [12 mm, 92 mm], [7 mm, 92 mm]]) }
+  cone = revolve(cone_half, axis: y)
+  color cone "#c3c8cc"
+  // why: two pins, one from each side, so the joint can't rock open whichever way the hand is pushed
+  // Springs push them in and a small motor pulls them out, so no power means locked
+  sketch box_plan on xy(69 mm) { box = rect(17 mm, 18 mm, center: [43 mm, 0], corner: 2 mm) }
+  box = extrude(box_plan, 10 mm)
+  color box "#e08a1e"
+  other_box = mirror(box, across: yz)
+  color other_box "#e08a1e"
+  sketch pin_plan on yz(11 mm) { pin = circle(d: 6 mm, center: [0, 74.2 mm]) }
+  pin = extrude(pin_plan, 26 mm)
+  color pin "#c3c8cc"
+  other_pin = mirror(pin, across: yz)
+  color other_pin "#c3c8cc"
+  // Clamp above the wrist joint, under the slot that the leads go through
+  sketch clamp_plan on xy(50 mm) { clamp = rect(12 mm, 14 mm, center: [29.5 mm, 0], corner: 2 mm) }
+  clamp = extrude(clamp_plan, 13 mm)
+  color clamp "#3a3f44"
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

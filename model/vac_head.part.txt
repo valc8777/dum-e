@@ -1,0 +1,14 @@
+partdown 3
+part "Vacuum floor head" {
+  material "PETG"
+  color "#3a3f44"
+  mass 700 g
+  bought
+  // rough: plain block, 9.8 in wide, open at the back so the stick can lean back. Origin is its swivel
+  sketch head_plan on xy(-19 mm) { head = rect(249 mm, 110 mm, corner: 14 mm) - circle(d: 76 mm) - rect(76 mm, 56 mm, center: [0, -28 mm]) }
+  head = extrude(head_plan, 54 mm)
+  sketch yoke_plan on xy(18 mm) { yoke = circle(d: 70 mm) }
+  yoke = extrude(yoke_plan, 15 mm)
+  frame joint_x = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame joint_y = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+}

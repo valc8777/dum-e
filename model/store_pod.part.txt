@@ -1,0 +1,33 @@
+partdown 3
+part "Rear tool pod" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 1000 g
+  made by print
+  or made by thermoform, material "ABS"
+  // rough: closed bin behind each back corner, one a mirror of the other, on two brackets from the rear frame rail
+  // Wide bay parks whatever hand the arm is wearing; the narrow one holds a slim tool. Foam cradles not drawn
+  sketch outer_plan on xy(84 mm) { outer = rect(253.5 mm, 101 mm, center: [177.25 mm, 398.5 mm], corner: 12 mm) }
+  outer = extrude(outer_plan, 190 mm)
+  sketch inner_plan on xy(274 mm) { inner = rect(250.5 mm, 98 mm, center: [177.25 mm, 398.5 mm], corner: 10 mm) }
+  inner = cut(inner_plan, depth: 188 mm)
+  sketch arm_plan on xy(170 mm) { arms = repeat(rect(24 mm, 23.5 mm), at: [[90 mm, 337 mm], [180 mm, 337 mm]]) }
+  arms = extrude(arm_plan, 20 mm)
+  color arms "#6f8fa8"
+  // Soft foam edge with a bump switch behind it. why: this is what touches first when it backs up, before the stop button
+  sketch soft_plan on xy(88 mm) { soft = rect(253.5 mm, 46 mm, center: [177.25 mm, 458 mm], corner: 12 mm) - rect(300 mm, 40 mm, center: [177.25 mm, 429 mm]) }
+  soft = extrude(soft_plan, 30 mm)
+  color soft "#3a3f44"
+  // Low distance sensor that looks back and down
+  sketch eye_plan on xz(-452 mm) { eye = rect(18 mm, 13 mm, center: [177.25 mm, 132 mm]) }
+  eye = extrude(eye_plan, 4 mm)
+  color eye "#4f6d8a"
+  // Charging pad, 3 in wide: plus on one box, minus on the other. Dead until the dock knows the robot is there
+  sketch pad_plan on xz(-448.5 mm) { pad = rect(76 mm, 34 mm, center: [177.25 mm, 170 mm], corner: 5 mm) }
+  pad = extrude(pad_plan, 5 mm)
+  color pad "#c08a4a"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_hinge = place(origin: [177.25 mm, 449.5 mm, 274 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame hand_spot = place(origin: [205 mm, 388 mm, 354.5 mm], z: [0.99999, 0.00349, 0], x: [0, 0, -1])
+  frame tool_spot = place(origin: [86 mm, 399 mm, 354.5 mm], z: [0.74080, 0.67172, 0], x: [0, 0, -1])
+}

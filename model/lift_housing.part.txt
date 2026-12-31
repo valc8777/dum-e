@@ -1,0 +1,21 @@
+partdown 3
+part "Lift housing" {
+  material "1018 steel"
+  color "#eceef0"
+  // Desk leg, 15 lb in all; the split between its three tubes is a guess
+  mass 4800 g
+  bought
+  // Outer sizes from the maker's data sheet: 3.2 x 2.0 in post, 3.8 x 7.0 x 1.8 in motor box, 22 in long
+  // rough: the motor, screw and wall thickness inside are not shown
+  sketch box_plan on xy(-45.7 mm) { box = rect(96.5 mm, 177.8 mm, center: [0, 63.5 mm], corner: 12 mm) }
+  box = extrude(box_plan, 45.7 mm)
+  sketch post_plan on xy(-558.8 mm) { post = rect(81.3 mm, 50.8 mm, corner: 6 mm) }
+  post = extrude(post_plan, 520 mm)
+  // Sloped brace under the box
+  sketch brace_plan on yz { brace = polygon([[20 mm, -40 mm], [110 mm, -40 mm], [110 mm, -46 mm], [24 mm, -116 mm], [20 mm, -116 mm]]) }
+  brace = extrude(brace_plan, 80 mm, both: true)
+  // Hollow for the two inner tubes, open at the bottom
+  sketch bore_plan on xy(-46.8 mm) { bore = rect(78.3 mm, 47.8 mm, corner: 4.5 mm) }
+  bore = cut(bore_plan, depth: 512 mm)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "Wet tool rack" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 5 kg
+  made by print
+  or made by laser, material "PVC foam", sheet 6 mm
+  // Seen from the front, both halves match. One half is bathroom and litter, the other kitchen, glass and beds, with a full-height divider between
+  // Each half has its own tray and its own fan, so air and drips never cross
+  sketch panel_plan on xy(205 mm) { panel = rect(880 mm, 20 mm, center: [0.0 mm, 800.0 mm]) }
+  panel = extrude(panel_plan, 745 mm)
+  sketch fan_plan on xz(-784 mm) { fans = repeat(circle(d: 112 mm), at: [[-147 mm, 560 mm], [147 mm, 560 mm]]) }
+  fans = cut(fan_plan, depth: 40 mm)
+  sketch grille_plan on xz(-794 mm) { grille = repeat(circle(d: 112 mm) - repeat(rect(104 mm, 6 mm), at: [[0, -36 mm], [0, -24 mm], [0, -12 mm], [0, 0], [0, 12 mm], [0, 24 mm], [0, 36 mm]]), at: [[-147 mm, 560 mm], [147 mm, 560 mm]]) }
+  grille = extrude(grille_plan, 4 mm, down: true)
+  color grille "#6f757a"
+  sketch divider_plan on xy(205 mm) { divider = rect(6 mm, 290 mm, center: [0.0 mm, 649.0 mm]) }
+  divider = extrude(divider_plan, 745 mm)
+  // Low walls between bays
+  sketch wall_plan on xy(205 mm) { walls = repeat(rect(4 mm, 230 mm, center: [0, 676 mm]), at: [[-292.5 mm, 0], [-147.5 mm, 0], [147.5 mm, 0], [292.5 mm, 0]]) }
+  walls = extrude(wall_plan, 190 mm)
+  // Two lift-out drip trays, blue for the kitchen half
+  sketch tray_plan on xy(205 mm) { trays = repeat(rect(420 mm, 282 mm, corner: 8 mm) - rect(412 mm, 274 mm, corner: 6 mm), at: [[-219 mm, 644 mm], [219 mm, 644 mm]]) }
+  trays = extrude(tray_plan, 16 mm)
+  color trays "#8d9aa3"
+  sketch tray_floor_plan on xy(205 mm) { tray_floor = repeat(rect(418 mm, 280 mm), at: [[-219 mm, 644 mm], [219 mm, 644 mm]]) }
+  tray_floor = extrude(tray_floor_plan, 3 mm)
+  color tray_floor "#8d9aa3"
+  sketch fork0_plan on xy(611 mm) { fork = rect(76 mm, 178 mm, center: [-365 mm, 701 mm], corner: 6 mm) - slot(from: [-365 mm, 644 mm], to: [-365 mm, 564 mm], width: 47 mm) }
+  fork0 = extrude(fork0_plan, 6 mm)
+  color fork0 "#e08a1e"
+  sketch fork2_plan on xy(766 mm) { fork = rect(76 mm, 178 mm, center: [-75 mm, 701 mm], corner: 6 mm) - slot(from: [-75 mm, 644 mm], to: [-75 mm, 564 mm], width: 47 mm) }
+  fork2 = extrude(fork2_plan, 6 mm)
+  color fork2 "#e08a1e"
+  sketch fork3_plan on xy(766 mm) { fork = rect(76 mm, 178 mm, center: [75 mm, 701 mm], corner: 6 mm) - slot(from: [75 mm, 644 mm], to: [75 mm, 564 mm], width: 47 mm) }
+  fork3 = extrude(fork3_plan, 6 mm)
+  color fork3 "#e08a1e"
+  sketch fork5_plan on xy(611 mm) { fork = rect(76 mm, 178 mm, center: [365 mm, 701 mm], corner: 6 mm) - slot(from: [365 mm, 644 mm], to: [365 mm, 564 mm], width: 47 mm) }
+  fork5 = extrude(fork5_plan, 6 mm)
+  color fork5 "#e08a1e"
+  // Two matching cups: the toilet brush drips in one with its lid shut, the wedge stands in the other
+  sketch cup_plan on xy(210 mm) { cups = repeat(rect(120 mm, 120 mm, corner: 12 mm), at: [[-228 mm, 644 mm], [228 mm, 644 mm]]) - circle(d: 108 mm, center: [-228 mm, 644 mm]) - rect(82 mm, 108 mm, center: [228 mm, 644 mm], corner: 4 mm) }
+  cups = extrude(cup_plan, 245 mm)
+  sketch feet_plan on xy(207 mm) { cup_floor = repeat(rect(120 mm, 120 mm, corner: 12 mm) - circle(d: 12 mm), at: [[-228 mm, 644 mm], [228 mm, 644 mm]]) }
+  cup_floor = extrude(feet_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

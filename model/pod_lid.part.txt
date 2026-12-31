@@ -1,0 +1,15 @@
+partdown 3
+part "Pod lid" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 130 g
+  made by print
+  // Hinged along the back edge; a small motor opens it and a spring shuts it
+  sketch lid_plan on xy(274.3 mm) { lid = rect(253.5 mm, 101 mm, center: [177.25 mm, 398.5 mm], corner: 12 mm) }
+  lid = extrude(lid_plan, 15.7 mm)
+  soft = fillet(edges(lid.end, lid.sides), 5 mm)
+  // why: the skirt lets the pod's walls stop low enough to clear the wrist when it reaches in
+  sketch under_plan on xy(287.5 mm) { under = rect(249.5 mm, 97 mm, center: [177.25 mm, 398.5 mm], corner: 10 mm) }
+  under = cut(under_plan, depth: 14 mm)
+  frame hinge = place(origin: [177.25 mm, 449.5 mm, 274 mm], z: [-1, 0, 0], x: [0, -1, 0])
+}

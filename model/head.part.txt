@@ -1,0 +1,53 @@
+partdown 3
+part "Camera head" {
+  material "PETG"
+  color "#c4633f"
+  mass 350 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // rough: a cover for one depth camera, no chosen model
+  sketch shell_plan on xz { shell = rect(150 mm, 74 mm, corner: 34 mm) }
+  shell = extrude(shell_plan, 58 mm)
+  soft = fillet(edges(shell.end, shell.sides), 14 mm)
+  // OAK-D Lite: two depth lenses, one color lens between them
+  sketch lens_plan on shell.end { lenses = repeat(circle(d: 28 mm), at: [[-37.5 mm, 6 mm], [37.5 mm, 6 mm]]) + circle(d: 10 mm, center: [0, 6 mm]) }
+  lenses = extrude(lens_plan, 4 mm)
+  color lenses.end "#22262a"
+  // Light bar: shows when it is watching, moving or stuck
+  sketch light_plan on shell.end { light = slot(from: [-26 mm, -20 mm], to: [26 mm, -20 mm], width: 7 mm) }
+  light = extrude(light_plan, 2 mm)
+  color light.end "#8fd3e8"
+  // Four small microphones round the lenses, so it can tell where a voice comes from
+  sketch mic_plan on xz(58 mm) { mics = repeat(circle(d: 5 mm), at: [[-57 mm, 6 mm], [57 mm, 6 mm], [0, 18 mm], [0, -4 mm]]) }
+  mics = extrude(mic_plan, 1 mm)
+  color mics "#22262a"
+  // Microphone off switch on the back: it cuts the microphones' wire, not just the software
+  sketch mute_plan on xz(0) { mute = rect(24 mm, 12 mm, center: [42 mm, 0], corner: 3 mm) }
+  mute = extrude(mute_plan, 4 mm, down: true)
+  color mute "#f4f4f0"
+  // Press-to-talk button beside it
+  sketch talk_plan on xz(0) { talk = circle(d: 16 mm, center: [-42 mm, 0]) }
+  talk = extrude(talk_plan, 5 mm, down: true)
+  color talk "#3f7fc4"
+  // Small screen on the sloped top, facing whoever stands in front: a 2 in, 58 x 35 mm module
+  sketch bezel_plan on xy(36 mm) { bezel = rect(60 mm, 37 mm, center: [0 mm, -22 mm], corner: 3 mm) }
+  bezel = extrude(bezel_plan, 3 mm)
+  color bezel "#22262a"
+  sketch screen_plan on xy(39 mm) { screen = rect(41 mm, 31 mm, center: [0 mm, -22 mm], corner: 1 mm) }
+  screen = extrude(screen_plan, 0.6 mm)
+  color screen "#12384a"
+  // Example picture: "listening" bars
+  sketch bars_plan on xy(39.6 mm) { bars = repeat(rect(3 mm, 7 mm), at: [[-12 mm, -22 mm], [12 mm, -22 mm]]) + repeat(rect(3 mm, 13 mm), at: [[-6 mm, -22 mm], [6 mm, -22 mm]]) + rect(3 mm, 20 mm, center: [0 mm, -22 mm]) }
+  bars = extrude(bars_plan, 0.4 mm)
+  color bars "#8fd3e8"
+  // Round ends the neck holds it by, level with its middle so it stays balanced
+  sketch hub_plan on yz(60 mm) { hub = circle(d: 22 mm, center: [-29 mm, 0]) }
+  hub_r = extrude(hub_plan, 21 mm)
+  hub_l = mirror(hub_r, across: yz)
+  // Hollow left hub: the camera's leads run in along the tipping line and are clamped 38 mm past the middle, so 6.2 inches (158 mm) of them can twist
+  // rough: the camera inside must leave this 12 mm way free
+  sketch lead_way_plan on yz(38 mm) { lead_way = circle(d: 12 mm, center: [-29 mm, 0]) }
+  lead_way = cut(lead_way_plan, depth: 120 mm)
+  frame middle = place(origin: [0, -29 mm, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

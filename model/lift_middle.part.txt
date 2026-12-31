@@ -1,0 +1,12 @@
+partdown 3
+part "Lift middle tube" {
+  material "1018 steel"
+  color "#d5d9dc"
+  mass 1000 g
+  bought
+  // rough: outside size guessed between the two sizes on the data sheet
+  sketch plan on xy(-502 mm) { tube_shape = rect(76.5 mm, 46 mm, corner: 4 mm) - rect(73.5 mm, 43 mm, corner: 2.5 mm) }
+  tube_body = extrude(plan, 502 mm)
+  // Origin at its top end
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Waist turntable" {
+  material "6061-T6"
+  color "#9a9fa4"
+  mass 1100 g
+  made by machine
+  // Sits on the lift and turns both shoulders and the camera together, like a waist
+  // rough: size and place only; the bearing ring and motor are not chosen
+  sketch plate_plan on xy { plate = circle(d: 138 mm) }
+  plate = extrude(plate_plan, 8 mm)
+  // Bearing ring that carries the bending from both arms. The wires go up through a slot inside it
+  sketch ring_plan on xy(8 mm) { ring = circle(d: 110 mm) }
+  ring = extrude(ring_plan, 13 mm)
+  color ring "#c3c8cc"
+  // Small motor that turns it, hanging in front of the lift on the centerline. why: the cable chain needs the space behind, and the motor stays inside the shoulder rims' path
+  sketch motor_plan on xy(-58 mm) { motor = circle(d: 40 mm, center: [0, -50 mm]) }
+  motor = extrude(motor_plan, 58 mm)
+  color motor "#3a3f44"
+  // Slot for the 27 leads, just behind the lift post. They hang loose here and are clamped only on the shoulder beam above and 13 inches below
+  // why: a coil round the ring would need 270 mm across; this way each lead twists a quarter turn over about 17 inches instead
+  sketch slot_plan on xy(21 mm) { slot = slot(from: [-9 mm, 33 mm], to: [9 mm, 33 mm], width: 22 mm) }
+  slot = cut(slot_plan, depth: 22 mm)
+  sketch throat_plan on xy(-33 mm) { throat = rect(37 mm, 15 mm, center: [0, 33.75 mm]) - rect(35 mm, 13 mm, center: [0, 33.75 mm]) }
+  throat = extrude(throat_plan, 33.5 mm)
+  color throat "#3a3f44"
+  frame under_l = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame under = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame turn = place(origin: [0, 0, 23.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Tray sensors" {
+  material "PETG"
+  color "#4f6d8a"
+  mass 40 g
+  made by print
+  // Four small distance sensors in the tray's rim that look across it. With the head camera they check that the tray is empty before it folds
+  sketch eye_plan on xy(210 mm) { eyes = repeat(rect(3 mm, 18 mm), at: [[249.3 mm, -40 mm], [249.3 mm, -190 mm], [-249.3 mm, -40 mm], [-249.3 mm, -190 mm]]) }
+  eyes = extrude(eye_plan, 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

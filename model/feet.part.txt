@@ -1,0 +1,15 @@
+partdown 3
+part "Anti-tip feet" {
+  material "6061-T6"
+  color "#6f8fa8"
+  mass 900 g
+  made by saw
+  // Six short posts, mirrored, that stop 0.7 in above the floor. They are meant to catch a slow lean; rubber ends or small rollers not chosen
+  sketch p0 on xy(18 mm) { r = repeat(rect(20 mm, 20 mm), at: [[45 mm, -320 mm], [-45 mm, -320 mm]]) }
+  b0 = extrude(p0, 152 mm)
+  sketch p1 on xy(18 mm) { r = repeat(rect(20 mm, 20 mm), at: [[271 mm, -190 mm], [-271 mm, -190 mm]]) }
+  b1 = extrude(p1, 152 mm)
+  sketch p2 on xy(18 mm) { r = repeat(rect(20 mm, 20 mm), at: [[216 mm, 300 mm], [-216 mm, 300 mm]]) }
+  b2 = extrude(p2, 42 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Fold crank" {
+  material "4140 steel"
+  color "#e08a1e"
+  mass 140 g
+  made by machine
+  // Turns with the lift: the hinge pin's flat end drops into its open-topped hub. Front pin: gas spring. Small pin: link to the fold motor
+  // why: with the lift off, the spring only pushes the crank against a stop, not drawn, so nothing flies loose
+  sketch plate_plan on yz(80.5 mm) { plate = slot(from: [0, 0], to: [-32.07 mm, 14.01 mm], width: 28 mm, end_width: 20 mm) + slot(from: [0, 0], to: [12.72 mm, -20.35 mm], width: 28 mm, end_width: 14 mm) }
+  plate = extrude(plate_plan, 3.5 mm)
+  sketch pin_plan on yz(84 mm) { pin = circle(d: 11 mm, center: [-32.07 mm, 14.01 mm]) }
+  pin = extrude(pin_plan, 30 mm)
+  color pin "#c3c8cc"
+  sketch drive_plan on yz(84 mm) { drive = circle(d: 6 mm, center: [12.72 mm, -20.35 mm]) }
+  drive = extrude(drive_plan, 3 mm)
+  color drive "#c3c8cc"
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

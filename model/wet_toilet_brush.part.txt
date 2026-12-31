@@ -1,0 +1,28 @@
+partdown 3
+part "Toilet brush" {
+  material "PETG"
+  color "#d9d6cc"
+  mass 400 g
+  made by print
+  // Round brush for the bowl. The upper disc is also the lid of its drip cup, and stops splashes at the rim
+  // rough: size and place only; weight is a guess
+  // Funnel for the wrist's cone, the neck a rack fork holds, and the two lock-pin holes: same as the clamp hand
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [30 mm, 70.5 mm], [30 mm, 77 mm], [22 mm, 77 mm], [21 mm, 92 mm], [30 mm, 92 mm], [30 mm, 95 mm], [25 mm, 95 mm], [25 mm, 104 mm], [0, 104 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  sketch stem_plan on xy(103 mm) { stem = circle(d: 18 mm) }
+  stem = extrude(stem_plan, 367 mm)
+  // Splash disc, cut away on the camera's side so the wrist camera still sees the working end
+  sketch disc_plan on xy(116 mm) { disc = circle(d: 127 mm) - rect(140 mm, 60 mm, center: [0, 54 mm]) }
+  disc = extrude(disc_plan, 3 mm)
+  color disc "#bcd3dc"
+  sketch lid_plan on xy(330 mm) { lid = circle(d: 116 mm) }
+  lid = extrude(lid_plan, 4 mm)
+  color lid "#bcd3dc"
+  sketch tuft_half on xz { tuft = polygon([[0, 468 mm], [22 mm, 468 mm], [38 mm, 490 mm], [38 mm, 534 mm], [24 mm, 556 mm], [0, 560 mm]]) }
+  tuft = revolve(tuft_half, axis: y)
+  color tuft "#7a8f6a"
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

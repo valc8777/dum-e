@@ -1,0 +1,34 @@
+partdown 3
+part "Frame plates, self-folding" {
+  material "6061-T6"
+  color "#6f8fa8"
+  // First written by tools/hexapod/frame.py; the side plates were then redrawn by hand
+  made by cut
+  // rear tie
+  sketch s2 on xz(-227 mm) { r = rect(402.5 mm, 130 mm, center: [0, 125 mm]) - repeat(rect(74 mm, 80 mm, corner: 8 mm), at: [[-150 mm, 125 mm], [150 mm, 125 mm]]) - rect(90 mm, 80 mm, center: [0, 125 mm], corner: 8 mm) }
+  // why: this panel only stops the back of the frame from racking, so it is thin with windows
+  b2 = extrude(s2, 2 mm)
+  // swivel mount R
+  sketch s3 on xy(165.25 mm) { r = rect(189 mm, 125 mm, center: [150.5 mm, -252.5 mm]) - circle(d: 58 mm, center: [160 mm, -251 mm]) - rect(24 mm, 70 mm, center: [92 mm, -251 mm], corner: 6 mm) }
+  b3 = extrude(s3, 4.75 mm)
+  // swivel mount L
+  sketch s4 on xy(165.25 mm) { r = rect(189 mm, 125 mm, center: [-150.5 mm, -252.5 mm]) - circle(d: 58 mm, center: [-160 mm, -251 mm]) - rect(24 mm, 70 mm, center: [-92 mm, -251 mm], corner: 6 mm) }
+  b4 = extrude(s4, 4.75 mm)
+  // battery shelf
+  sketch s5 on xy(81.18 mm) { r = rect(146.25 mm, 170 mm, center: [152.875 mm, -55 mm]) }
+  b5 = extrude(s5, 2 mm)
+  // electronics floor
+  sketch s6 on xy(58.4 mm) { r = rect(159.5 mm, 279 mm, center: [0.0 mm, 20.5 mm]) }
+  b6 = extrude(s6, 1.6 mm)
+  // One plate each side from the front of the frame up to the fold hinge, so the hinge has no small feet to tear off
+  // Through-bolts along the upper rail; the small hole takes the lock pin
+  sketch h_plan on yz(75 mm) { h = polygon([[-119 mm, 60 mm], [160 mm, 60 mm], [160 mm, 165 mm], [204.5 mm, 165 mm], [204.5 mm, 191 mm], [228.7 mm, 191 mm], [228.7 mm, 170 mm], [275 mm, 170 mm], [275 mm, 236 mm], [343 mm, 249 mm], [343 mm, 276 mm], [275 mm, 333 mm], [215 mm, 333 mm], [125 mm, 228 mm], [125 mm, 190 mm], [-174 mm, 190 mm], [-174 mm, 168 mm], [-135 mm, 81 mm], [-119 mm, 81 mm]]) - repeat(rect(66 mm, 66 mm, corner: 12 mm), at: [[-72 mm, 125 mm], [16 mm, 125 mm], [104 mm, 125 mm]]) - circle(d: 10.2 mm, center: [173 mm, 234 mm]) - rect(16.6 mm, 30 mm, center: [245 mm, 330 mm]) - circle(d: 16.6 mm, center: [245 mm, 315 mm]) - circle(d: 12.4 mm, center: [328.4 mm, 262.1 mm]) - circle(d: 10.8 mm, center: [207.18 mm, 301.98 mm]) - circle(d: 10.8 mm, center: [210.02 mm, 295.55 mm]) - polygon([[202.07 mm, 300.23 mm], [212.29 mm, 303.73 mm], [214.75 mm, 298.16 mm], [205.29 mm, 292.94 mm]]) - repeat(circle(d: 6.6 mm), at: [[-90 mm, 180 mm], [-30 mm, 180 mm], [30 mm, 180 mm], [90 mm, 180 mm], [122 mm, 180 mm], [160 mm, 180 mm], [190 mm, 180 mm], [240 mm, 180 mm], [265 mm, 180 mm]]) }
+  // Windows between the upper and lower rails, away from the bolts, the hinge and the lock pin
+  h_r = extrude(h_plan, 4.75 mm)
+  h_l = mirror(h_r, across: yz)
+  // Knee plate at each front corner post, for bumps at a door threshold
+  sketch k_plan on yz(257.8 mm) { k = polygon([[-185 mm, 190 mm], [-185 mm, 168 mm], [-141 mm, 81 mm], [-119 mm, 81 mm], [-75 mm, 168 mm], [-75 mm, 190 mm]]) }
+  k_r = extrude(k_plan, 3.2 mm)
+  k_l = mirror(k_r, across: yz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

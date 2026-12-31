@@ -1,0 +1,30 @@
+partdown 3
+part "Mop pad shelf and bin" {
+  material "PETG"
+  color "#e3ddd0"
+  mass 1.2 kg
+  made by print
+  // Fits inside a tower. Parking the mop presses it on the next clean pad; used pads drop in the bin below
+  sketch shelf_plan on xy(186 mm) { shelf = rect(304 mm, 298 mm, center: [600.0 mm, 653.0 mm]) }
+  shelf = extrude(shelf_plan, 6 mm)
+  // Five clean pads on a sprung plate
+  sketch pads_plan on xy(193 mm) { pads = rect(262 mm, 110 mm, center: [600 mm, 644 mm], corner: 12 mm) }
+  pads = extrude(pads_plan, 40 mm)
+  color pads "#5fa8b8"
+  sketch bin_plan on xy(4 mm) { bin = rect(300 mm, 296 mm, center: [600.0 mm, 652.0 mm]) - rect(292 mm, 288 mm, center: [600.0 mm, 652.0 mm]) }
+  bin = extrude(bin_plan, 110 mm)
+  color bin "#8d9aa3"
+  // Pull-off bar: the pad's tab hooks under it, then the mop lifts away and the pad falls in
+  sketch bar_plan on yz(450 mm) { bar = circle(d: 10 mm, center: [516 mm, 145 mm]) }
+  bar = extrude(bar_plan, 300 mm)
+  color bar "#e08a1e"
+  sketch post_plan on yz(447 mm) { post = rect(16 mm, 60 mm, center: [516 mm, 125 mm]) }
+  post = extrude(post_plan, 4 mm)
+  post_b = repeat(post, count: 2, by: [302 mm, 0, 0])
+  sketch fork_plan on xy(1116 mm) { fork = rect(76 mm, 170 mm, center: [600 mm, 719 mm], corner: 6 mm) - slot(from: [600 mm, 644 mm], to: [600 mm, 564 mm], width: 47 mm) }
+  fork = extrude(fork_plan, 6 mm)
+  color fork "#e08a1e"
+  sketch hook_plan on xy(920 mm) { hook = rect(76 mm, 14 mm, center: [600 mm, 797 mm]) }
+  hook = extrude(hook_plan, 200 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

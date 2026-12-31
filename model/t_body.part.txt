@@ -1,0 +1,76 @@
+partdown 3
+part "Cover, self-folding" {
+  material "PETG"
+  color "#e3ddd0"
+  // One 1.5 mm skin that drops over the metal frame; it carries no load
+  made by print
+  or made by thermoform, material "ABS"
+  param deck_h = 200 mm in 180..240 mm "Tray height above the floor"
+  param rim_h = 228 mm in 215..245 mm "Top of the tray lip and rear deck"
+  param floor_gap = 50 mm in 35..60 mm "Underside above the floor"
+  sketch pod_plan on xy(floor_gap) { outline = polygon([[-285 mm, -370 mm], [285 mm, -370 mm], [285 mm, 325 mm], [-285 mm, 325 mm]], corner: [138 mm, 138 mm, 80 mm, 80 mm]) }
+  pod = extrude(pod_plan, rim_h - floor_gap)
+  soft = fillet(edges(pod.top, pod.sides), 16 mm)
+  // Sunken tray: the lip stops things from sliding off
+  sketch tray_plan on xy(rim_h) { tray = polygon([[-251 mm, -336 mm], [251 mm, -336 mm], [251 mm, 40 mm], [-251 mm, 40 mm]], corner: [104 mm, 104 mm, 45 mm, 45 mm]) }
+  tray_cut = cut(tray_plan, depth: rim_h - deck_h)
+  hollow = shell(open: pod.start, wall: 1.5 mm)
+  // Slot in the back wall for the slide-out pan
+  sketch drawer_plan on xy(56 mm) { mouth = rect(398 mm, 10 mm, center: [0, 324 mm]) }
+  mouth_cut = cut(drawer_plan, depth: 7 mm)
+  // Opening the foot of the lift swings through; needs a brush or flap, not drawn
+  sketch hole_plan on xy(rim_h + 1 mm) { hole = rect(106 mm, 237 mm, center: [0, 203.5 mm], corner: 3 mm) + repeat(rect(24 mm, 178 mm), at: [[63.5 mm, 235 mm], [-63.5 mm, 235 mm]]) + repeat(rect(35 mm, 30 mm), at: [[87 mm, 173 mm], [-87 mm, 173 mm]]) }
+  hole_cut = cut(hole_plan, depth: 40 mm)
+  // Hinge plates come up through these, and the tilt motor works in the long one
+  sketch slot_plan on xy(rim_h + 1 mm) { slots = repeat(rect(9 mm, 160 mm), at: [[77.4 mm, 200 mm], [-77.4 mm, 200 mm]]) }
+  slots_cut = cut(slot_plan, depth: 40 mm)
+  // Round openings for the driven wheels
+  sketch arch_r on yz(298 mm) { arch = circle(d: 176 mm, center: [250 mm, 75 mm]) }
+  arch_r_cut = cut(arch_r, depth: 66 mm)
+  sketch arch_l on yz(-232 mm) { arch = circle(d: 176 mm, center: [250 mm, 75 mm]) }
+  arch_l_cut = cut(arch_l, depth: 66 mm)
+  // A lidded pocket each side of the rear deck for tools or spare hands
+  sketch pocket_plan on xy(rim_h + 1 mm) { pockets = rect(123 mm, 84 mm, center: [199 mm, 86 mm], corner: 6 mm) + rect(123 mm, 84 mm, center: [-199 mm, 86 mm], corner: 6 mm) }
+  pockets_cut = cut(pocket_plan, depth: 20 mm)
+  // Opening in the tray floor over the battery, under a screwed hatch with a gasket. why: spills must not reach the battery
+  sketch bay_plan on xy(deck_h + 1 mm) { gap = rect(160 mm, 168.5 mm, center: [160 mm, -59.25 mm], corner: 4 mm) }
+  bay_cut = cut(bay_plan, depth: 2 mm)
+  // Drain in each side of the tray front; a tube takes spills straight through to the floor
+  sketch drain_plan on xy(deck_h + 1 mm) { d = repeat(circle(d: 8 mm), at: [[30 mm, -300 mm], [-30 mm, -300 mm]]) }
+  drain_cut = cut(drain_plan, depth: 4 mm)
+  // Room for the fold motors, under the hinge covers
+  sketch post_plan on xy(rim_h + 1 mm) { d = repeat(rect(58 mm, 78 mm, corner: 4 mm), at: [[109 mm, 230 mm], [-109 mm, 230 mm]]) }
+  post_cut = cut(post_plan, depth: 6 mm)
+  // Dip in front of each deck pocket for the hand camera's box; the pocket lid has a flap that covers it
+  sketch dip_plan on xy(rim_h + 1 mm) { d = repeat(rect(86 mm, 14 mm), at: [[199 mm, 41 mm], [-199 mm, 41 mm]]) }
+  dip_cut = cut(dip_plan, depth: 17 mm)
+  // Slot across the nose for the distance scanner, about 150 degrees of view
+  sketch visor_plan on xy(160 mm) { visor = polygon([[-30 mm, -310 mm], [-30 mm, -341 mm], [-140 mm, -364 mm], [-140 mm, -400 mm], [140 mm, -400 mm], [140 mm, -364 mm], [30 mm, -341 mm], [30 mm, -310 mm]]) }
+  visor = cut(visor_plan, depth: 42 mm)
+  color visor.walls "#22262a"
+  color visor.floor "#22262a"
+  color visor.start "#22262a"
+  // Hand grips for two people to lift it: fingers go under the frame rail behind the hole
+  sketch grip_r on yz(298 mm) { grip = slot(from: [-55 mm, 151 mm], to: [55 mm, 151 mm], width: 38 mm) }
+  grip_r_cut = cut(grip_r, depth: 40 mm)
+  sketch grip_l on yz(-258 mm) { grip = slot(from: [-55 mm, 151 mm], to: [55 mm, 151 mm], width: 38 mm) }
+  grip_l_cut = cut(grip_l, depth: 40 mm)
+  // Speaker slots in the rear deck, facing up toward people. Same on both sides; only the left has a speaker under it
+  sketch grille_plan on xy(rim_h + 1 mm) { slots = repeat(slot(from: [-18 mm, 0], to: [18 mm, 0], width: 3 mm), at: [[-205 mm, 173 mm], [-205 mm, 180 mm], [-205 mm, 187 mm], [-205 mm, 194 mm], [-205 mm, 201 mm], [205 mm, 173 mm], [205 mm, 180 mm], [205 mm, 187 mm], [205 mm, 194 mm], [205 mm, 201 mm]]) }
+  grille = cut(grille_plan, depth: 6 mm)
+  // Pocket that the wall plug's holster sits down into
+  sketch well_plan on xy(rim_h + 1 mm) { well = rect(60 mm, 84 mm, center: [108 mm, 81.5 mm], corner: 4 mm) }
+  well = cut(well_plan, depth: 40 mm)
+  // Window for the small camera that watches behind while it backs up
+  sketch rear_eye_plan on xz(-324 mm) { eye = circle(d: 26 mm, center: [0 mm, 150 mm]) }
+  rear_eye = extrude(rear_eye_plan, 6 mm, down: true)
+  color rear_eye "#22262a"
+  // Main power switch, on the back so nothing sticks up when the robot is packed
+  sketch switch_plan on xz(-324 mm) { knob = circle(d: 22 mm, center: [0 mm, 80 mm]) }
+  knob = extrude(switch_plan, 9 mm, down: true)
+  color knob "#c4633f"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift_slide = place(origin: [0, 130 mm, 657 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, deck_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, rim_h], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Flat mop head with pad" {
+  material "6061-T6"
+  color "#9a9fa4"
+  mass 350 g
+  bought
+  // rough: outline of a 10 x 4 in hook-and-loop frame. Origin is the swivel
+  sketch ear_plan on yz { ear = slot(from: [0, 0], to: [0, 14 mm], width: 20 mm) }
+  ear = extrude(ear_plan, 46 mm, both: true)
+  sketch gap_plan on yz { gap = circle(d: 30 mm) }
+  gap = cut(gap_plan, depth: 32 mm, both: true)
+  sketch plate_plan on xy(17 mm) { plate = rect(254 mm, 102 mm, corner: 8 mm) }
+  plate = extrude(plate_plan, 6 mm)
+  // Washable pad; its tab sticks out at one end, for the pull-off bar on the rack
+  sketch pad_plan on xy(23 mm) { pad = rect(262 mm, 110 mm, corner: 12 mm) }
+  pad = extrude(pad_plan, 11 mm)
+  color pad "#5fa8b8"
+  frame joint_x = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame joint_y = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+}

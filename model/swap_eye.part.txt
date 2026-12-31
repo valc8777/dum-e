@@ -1,0 +1,25 @@
+partdown 3
+part "Hand camera, above the changer" {
+  material "PETG"
+  color "#3a3f44"
+  mass 105 g
+  made by print
+  // Close-range depth camera (RealSense D405, 42 x 42 x 23 mm, 58 g) in a sealed box with one flat window, a light and a
+  // distance sensor each side. It stays on the arm, so every hand shares it
+  // why: leaned 14 degrees toward the hand and held 60 out, so it looks past the clamp's box at the fingertips
+  sketch box_plan on place(origin: [0, 60 mm, 45 mm], z: [0, -0.241922, 0.970296], x: [1, 0, 0]) { box = rect(68 mm, 46 mm, corner: 6 mm) }
+  box = extrude(box_plan, 27 mm)
+  sketch window_plan on place(origin: [0, 53.468 mm, 71.198 mm], z: [0, -0.241922, 0.970296], x: [1, 0, 0]) { window = rect(60 mm, 20 mm, corner: 4 mm) }
+  window = extrude(window_plan, 1 mm)
+  color window.end "#22262a"
+  sketch lens_plan on place(origin: [0, 53.226 mm, 72.168 mm], z: [0, -0.241922, 0.970296], x: [1, 0, 0]) { lens = repeat(circle(d: 9 mm), at: [[-9 mm, 0], [9 mm, 0]]) }
+  lens = extrude(lens_plan, 0.4 mm)
+  color lens.end "#5b7fa6"
+  sketch light_plan on place(origin: [0, 53.226 mm, 72.168 mm], z: [0, -0.241922, 0.970296], x: [1, 0, 0]) { light = repeat(circle(d: 8 mm), at: [[-25 mm, 0], [25 mm, 0]]) }
+  light = extrude(light_plan, 0.4 mm)
+  color light.end "#f2e6b8"
+  // Foot onto the wrist's bridge
+  sketch foot_plan on xy(62 mm) { foot = rect(40 mm, 20 mm, center: [0, 30 mm]) }
+  foot = extrude(foot_plan, 7 mm)
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Wiping pad and brush tool" {
+  material "PETG"
+  color "#9a9fa4"
+  mass 210 g
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // rough: size and place only
+  // Funnel for the wrist's cone, and the neck the hold-down bar catches: the same on every hand and tool
+  sketch collar_half on xz { half = polygon([[18.5 mm, 70.5 mm], [33 mm, 70.5 mm], [33 mm, 78 mm], [23 mm, 78 mm], [23 mm, 92 mm], [33 mm, 92 mm], [33 mm, 102 mm], [0, 102 mm], [0, 94 mm], [13.5 mm, 94 mm], [18.5 mm, 75 mm]]) }
+  collar = revolve(collar_half, axis: y)
+  color collar "#e08a1e"
+  // Two lock pins from the wrist slide into these, one from each side
+  sketch pin_hole_plan on yz { pin_holes = circle(d: 6.4 mm, center: [0, 74.2 mm]) }
+  pin_holes = cut(pin_hole_plan)
+  // Flat foam pad that takes a clean cloth, for tables and counters, with a soft brush along one edge
+  sketch stem_plan on xy(101 mm) { stem = circle(d: 22 mm) }
+  stem = extrude(stem_plan, 87 mm)
+  sketch plate_plan on xy(186 mm) { plate = rect(108 mm, 62 mm, corner: 8 mm) }
+  plate = extrude(plate_plan, 7 mm)
+  sketch foam_plan on xy(193 mm) { foam = rect(108 mm, 50 mm, center: [0, 6 mm], corner: 8 mm) }
+  foam = extrude(foam_plan, 14 mm)
+  color foam "#5fa8b8"
+  sketch brush_plan on xy(193 mm) { brush = rect(100 mm, 9 mm, center: [0, -25 mm], corner: 2 mm) }
+  brush = extrude(brush_plan, 16 mm)
+  color brush "#d9b36a"
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}
